@@ -1,0 +1,21 @@
+---
+import { wa } from '../site';
+interface Props { titulo?: string; texto?: string; mensagem?: string; }
+const {
+  titulo = 'Mande uma foto do seu vidro. A gente diz quanto calor dá para tirar.',
+  texto = 'Avaliação técnica gratuita pelo WhatsApp. Envie fotos, medidas aproximadas e para que lado o vidro está virado. Respondemos em até 48 horas.',
+  mensagem,
+} = Astro.props;
+---
+<section class="bloco">
+  <div class="wrap">
+    <div class="chamada">
+      <h2>{titulo}</h2>
+      <p class="lead">{texto}</p>
+      <div class="botoes">
+        <a class="btn btn-principal" href={wa(mensagem)} target="_blank" rel="noopener">Enviar fotos no WhatsApp</a>
+        <a class="btn btn-vidro vidro-escuro" href="https://www.sommar.eco.br/simulador" target="_blank" rel="noopener">Simular meu projeto</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import PaginaSegmento from '../components/PaginaSegmento.astro';
+import { SITE } from '../site';
+---
+<PaginaSegmento
+  titulo="Nanolux para empresas, escritórios e instituições | Conforto térmico medido | SOMMAR"
+  descricao="Fachadas de vidro com conforto medido: no TJPE, redução máxima acima de 9°C e 74% menos desconforto. Para escritórios, hospitais, escolas e instituições."
+  h1="Conforto térmico que aparece no relatório."
+  lead="Escritórios, hospitais, escolas e órgãos públicos com fachadas de vidro. O Nanolux reduz o calor sem mudar a arquitetura, e o resultado pode ser medido."
+  imagem={SITE.midia + 'segment-corporativo.png'}
+  mensagem="Olá! Quero avaliar o Nanolux para minha empresa/instituição."
+  problema="Fachada de vidro é bonita no projeto e quente no dia a dia."
+  dores={[
+    { t: 'Equipe com calor', d: 'Estações perto da janela ficam desconfortáveis e as pessoas fecham persianas e acendem a luz.' },
+    { t: 'Energia no topo do custo', d: 'O ar-condicionado compensa o sol que entra pelo vidro, e a conta cresce todo verão.' },
+    { t: 'Fachada que não pode mudar', d: 'Projetos arquitetônicos e prédios tombados não aceitam película escura ou espelhada.' },
+  ]}
+  solucao="Mais de 9°C de redução máxima e 74% menos desconforto no TJPE."
+  beneficios={[
+    '1.300 m² de vidro analisados na ESMAPE / TJPE',
+    '388 mil leituras de temperatura registradas por sensores',
+    '10 vezes mais tempo dentro da faixa de conforto',
+    'Fachada inalterada, com até 84% de luz visível',
+    'Menos carga no ar-condicionado e menos luz artificial durante o dia',
+    'Relatório técnico para apresentar à diretoria',
+  ]}
+  faq={[
+    { p: 'Vocês fazem medição antes e depois?', r: 'Sim. Em projetos corporativos e institucionais, podemos instalar sensores e entregar um relatório como o do TJPE.' },
+    { p: 'Atendem órgãos públicos?', r: 'Sim. Já atendemos instituições como o TJPE e fornecemos a documentação técnica necessária.' },
+    { p: 'É possível aplicar sem parar o trabalho?', r: 'Sim. A aplicação é planejada por áreas e pode acontecer fora do expediente.' },
+  ]}
+>
+  <div slot="lado" class="vidro-escuro" style="border-radius:28px;padding:2.2rem">
+    <h3>Relatório ESMAPE / TJPE</h3>
+    <p style="color:#a9bfcd">Estudo de campo completo, com metodologia, gráficos e resultados por ambiente.</p>
+    <div class="botoes"><a class="btn btn-principal" href={SITE.midia + 'relatorio-tjpe.pdf'} target="_blank" rel="noopener">Baixar o relatório (PDF)</a></div>
+  </div>
+</PaginaSegmento>

@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', (p) => !p.data.rascunho)).sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base titulo="Blog SOMMAR | Luz, calor e arquitetura" descricao="Artigos sobre conforto térmico, vidros, arquitetura, película x Nanolux e sustentabilidade, escritos pela equipe SOMMAR.">
+  <section class="topo-pagina claro">
+    <div class="wrap">
+      <h1>Luz, calor e arquitetura.</h1>
+      <p class="lead">Notas da SOMMAR sobre vidro, conforto e o sol do Nordeste.</p>
+    </div>
+  </section>
+  <section class="bloco" style="padding-top:0">
+    <div class="wrap posts">
+      {posts.map((p, i) => (
+        <a class={i === 0 ? 'post destaque' : 'post'} href={`/blog/${p.id}/`}>
+          <div class="capa">{p.data.capa && <img src={p.data.capa} alt="" loading="lazy" />}</div>
+          <div>
+            <span class="sobre">{p.data.categoria}, {fmt(p.data.data)}</span>
+            <h3>{p.data.titulo}</h3>
+            <p>{p.data.resumo}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

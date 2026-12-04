@@ -1,0 +1,39 @@
+---
+import PaginaSegmento from '../components/PaginaSegmento.astro';
+import { SITE } from '../site';
+---
+<PaginaSegmento
+  titulo="Nanolux para residências de alto padrão | Varandas e coberturas sem calor | SOMMAR"
+  descricao="Reduza até 8°C na superfície dos vidros da varanda, sala e cobertura sem película e sem alterar a fachada. Ideal para condomínios de alto padrão. Avaliação gratuita."
+  h1="A vista que você escolheu, sem o calor da tarde."
+  lead="Varandas envidraçadas, coberturas e salas voltadas para o poente. O Nanolux reduz o calor que entra pelo vidro sem escurecer e sem mudar a fachada do prédio."
+  imagem={SITE.midia + 'segment-residencial.jpg'}
+  mensagem="Olá! Quero avaliar o Nanolux para minha casa/apartamento."
+  problema="Quanto mais bonita a vista, mais vidro. E mais calor."
+  dores={[
+    { t: 'A varanda vira estufa', d: 'Depois das 14h, a varanda fechada com vidro fica impossível de usar justamente quando o sol está mais bonito.' },
+    { t: 'Móveis e pisos desbotando', d: 'O UV que atravessa o vidro desbota sofás, madeira, tapetes e obras de arte, devagar e sem volta.' },
+    { t: 'Película não passa no condomínio', d: 'Escurecer ou espelhar o vidro muda a fachada, e muitos condomínios não aprovam.' },
+  ]}
+  solucao="Tudo fica como o arquiteto desenhou. Só o calor fica do lado de fora."
+  beneficios={[
+    'Até 8°C a menos na superfície do vidro, com a mesma transparência',
+    'Até 99% do UV bloqueado: móveis, pisos e obras de arte protegidos',
+    'Fachada visualmente inalterada, sem tom escuro ou espelhado',
+    'Sem bolhas, sem tom roxo e sem emendas, mesmo em panos de vidro grandes',
+    'Aplicação limpa, sem retirar o vidro do lugar',
+    '10 anos de garantia em contrato',
+  ]}
+  faq={[
+    { p: 'O condomínio precisa aprovar?', r: 'Como o Nanolux não escurece nem espelha o vidro, a fachada continua visualmente igual. Mesmo assim, recomendamos avisar a administração; enviamos a ficha técnica para facilitar.' },
+    { p: 'Funciona no envidraçamento de varanda (cortina de vidro)?', r: 'Sim. A aplicação é feita painel por painel, sem emendas, e os vidros continuam abrindo normalmente.' },
+    { p: 'Vou sentir diferença dentro de casa?', r: 'A redução de até 8°C é medida na superfície do vidro. A sensação dentro do ambiente varia com a orientação solar, a ventilação e o uso do ar-condicionado. Na avaliação, dizemos o que esperar do seu caso.' },
+    { p: 'Quanto tempo leva a aplicação?', r: 'Depende da metragem e do acesso aos vidros. O prazo vem informado na proposta.' },
+  ]}
+>
+  <div slot="lado" class="vidro-escuro" style="border-radius:28px;padding:2.2rem">
+    <h3>Um apartamento voltado para o poente, em Recife</h3>
+    <p style="color:#a9bfcd;margin:0">A artista Ana Lúcia Passos aplicou Nanolux nos vidros da sala e do quarto. Ela conta que os ambientes ficaram confortáveis, que quase não precisa mais do ar-condicionado e que passou a trabalhar com luz natural até as 16h nos dias de sol.</p>
+    <p style="margin:1.5rem 0 0"><a href="/cases/" style="color:#7fe0d3">Ver outros cases</a></p>
+  </div>
+</PaginaSegmento>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, wa } from '../site';
+---
+<Base titulo="Contato e orçamento | SOMMAR Nanolux" descricao="Peça sua avaliação gratuita do Nanolux pelo WhatsApp, e-mail ou formulário. Atendimento em Recife e em todo o Brasil. Seja parceiro SOMMAR.">
+  <section class="topo-pagina claro">
+    <div class="wrap duas" style="align-items:start">
+      <div>
+        <h1>Vamos olhar o seu vidro.</h1>
+        <p class="lead">Preencha e a conversa abre no WhatsApp já com os seus dados. Se preferir, fale direto pelos canais abaixo.</p>
+        <ul class="itens">
+          <li>WhatsApp e telefone: <a href={wa()} target="_blank" rel="noopener">{SITE.telefone}</a></li>
+          <li>E-mail: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>{SITE.endereco}</li>
+        </ul>
+      </div>
+      <form class="form vidro" style="border-radius:28px;padding:2rem" id="orcamento">
+        <div class="par">
+          <label>Nome<input name="nome" required autocomplete="name" /></label>
+          <label>Cidade e estado<input name="cidade" required placeholder="Recife, PE" /></label>
+        </div>
+        <label>Onde aplicar
+          <select name="onde"><option>Apartamento ou casa</option><option>Loja ou restaurante</option><option>Rede ou franquia</option><option>Escritório ou empresa</option><option>Hospital, escola ou órgão público</option></select>
+        </label>
+        <label>Metragem aproximada de vidro (m²)<input name="m2" inputmode="decimal" placeholder="Ex.: 12" /></label>
+        <label>O que você quer resolver<textarea name="obs" rows="3" placeholder="Ex.: varanda muito quente à tarde, face oeste"></textarea></label>
+        <button class="btn btn-principal" type="submit">Continuar no WhatsApp</button>
+        <p class="nota" style="margin:0">Depois, envie as fotos dos vidros na mesma conversa.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="bloco escuro luz-fundo" id="parceiros">
+    <div class="wrap duas">
+      <div><h2>Seja parceiro SOMMAR</h2><p class="lead">Vidraçarias, arquitetos, construtoras e aplicadores que querem oferecer Nanolux na sua região.</p></div>
+      <div><a class="btn btn-principal" href={wa('Olá! Tenho interesse em ser parceiro SOMMAR.')} target="_blank" rel="noopener">Quero ser parceiro</a></div>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ numero: SITE.whatsapp }}>
+  document.getElementById('orcamento')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const txt = `Olá! Quero uma avaliação do Nanolux.\nNome: ${f.get('nome')}\nCidade: ${f.get('cidade')}\nOnde: ${f.get('onde')}\nMetragem: ${f.get('m2') || 'não sei'}\nObjetivo: ${f.get('obs') || '-'}`;
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(txt)}`, '_blank');
+  });
+</script>

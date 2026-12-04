@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Chamada from '../components/Chamada.astro';
+import { SITE } from '../site';
+const M = SITE.midia;
+const T = 'https://www.sommar.eco.br/tamplates/assets_T/';
+const clientes = [
+  { nome: 'Bolacha Discos e Coisas', tipo: 'Loja', img: T + 'sommar-bolacha-02%20(1).jpg' },
+  { nome: 'Sinduscon/PE', tipo: 'Institucional', img: T + 'sommar-sinduscon-1%20(1).jpg' },
+  { nome: 'Ecowork', tipo: 'Escritório', img: T + 'sommar-ecowork-02%20(1).jpg' },
+  { nome: 'Livraria Jaqueira', tipo: 'Loja', img: T + 'sommar-jaqueira-1%20(1).jpg' },
+  { nome: 'Casa Antica', tipo: 'Loja', img: T + 'sommar-casa-antica%20(2).jpg' },
+  { nome: 'Empório Pura Vida', tipo: 'Loja', img: T + 'sommar-pura-vida-3.jpg' },
+];
+---
+<Base titulo="Cases Nanolux | Resultados medidos em projetos reais | SOMMAR" descricao="Mais de 1.200 projetos com Nanolux: TJPE, McDonald's, lojas e residências. Veja resultados medidos e quem já aplicou.">
+  <section class="topo-pagina claro">
+    <div class="wrap">
+      <h1>Mais de 1.200 projetos. Alguns deles medidos de perto.</h1>
+      <p class="lead">De apartamentos no poente a fachadas inteiras de instituições públicas.</p>
+    </div>
+  </section>
+
+  <section class="bloco escuro" style="background:linear-gradient(180deg,var(--abismo),#0a2a3c)">
+    <div class="wrap">
+      <div class="cabeca"><h2>ESMAPE / TJPE</h2><p class="lead">1.300 m² de vidro, 388 mil leituras de temperatura.</p></div>
+      <div class="caso">
+        <div class="vidro-escuro"><b>&gt; 9°C</b><span>de redução máxima registrada</span></div>
+        <div class="vidro-escuro"><b>74%</b><span>menos desconforto térmico</span></div>
+        <div class="vidro-escuro"><b>10×</b><span>mais tempo em conforto</span></div>
+        <div class="vidro-escuro"><b>1.300 m²</b><span>de vidro analisados</span></div>
+      </div>
+      <div class="botoes"><a class="btn btn-principal" href={M + 'relatorio-tjpe.pdf'} target="_blank" rel="noopener">Ler o relatório completo</a></div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap duas inverte">
+      <div><hr class="fio" /><h2>McDonald's</h2><p class="lead">Salão mais fresco e vitrine transparente em restaurante de rede.</p></div>
+      <div class="midia"><video controls playsinline preload="metadata"><source src={M + 'case-mcdonalds.mp4'} type="video/mp4" /></video></div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cabeca"><h2>Lojas e escritórios em Recife</h2></div>
+      <div class="posts">
+        {clientes.map((c) => (
+          <div class="post"><div class="capa"><img src={c.img} alt={c.nome} loading="lazy" /></div><span class="sobre">{c.tipo}</span><h3>{c.nome}</h3></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Chamada />
+</Base>

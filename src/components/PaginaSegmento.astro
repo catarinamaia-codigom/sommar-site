@@ -1,0 +1,54 @@
+---
+// Modelo das páginas de aplicação (Residências, Comércio, Empresas).
+import Base from '../layouts/Base.astro';
+import Chamada from './Chamada.astro';
+import Faq from './Faq.astro';
+import { wa } from '../site';
+
+interface Props {
+  titulo: string; descricao: string; h1: string; lead: string; imagem: string; mensagem: string;
+  problema: string; dores: { t: string; d: string }[];
+  solucao: string; beneficios: string[];
+  faq: { p: string; r: string }[];
+  depoimento?: { texto: string; autor: string };
+}
+const p = Astro.props;
+---
+<Base titulo={p.titulo} descricao={p.descricao} imagem={p.imagem}>
+  <section class="topo-pagina">
+    <img class="fundo" src={p.imagem} alt="" />
+    <div class="wrap">
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+      <div class="botoes">
+        <a class="btn btn-principal" href={wa(p.mensagem)} target="_blank" rel="noopener">Pedir avaliação gratuita</a>
+        <a class="btn btn-vidro vidro-escuro" href="/nanolux/">Como o Nanolux funciona</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cabeca"><h2>{p.problema}</h2></div>
+      <div class="cartoes">
+        {p.dores.map((d) => <div class="vidro"><h3>{d.t}</h3><p>{d.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco escuro luz-fundo">
+    <div class="wrap duas">
+      <div>
+        <h2>{p.solucao}</h2>
+        <ul class="itens">{p.beneficios.map((b) => <li>{b}</li>)}</ul>
+      </div>
+      {p.depoimento ? (
+        <blockquote class="citacao" style="color:#fff">“{p.depoimento.texto}”<footer style="color:#8fa6b6">{p.depoimento.autor}</footer></blockquote>
+      ) : <slot name="lado" />}
+    </div>
+  </section>
+
+  <slot />
+  <Faq itens={p.faq} />
+  <Chamada mensagem={p.mensagem} />
+</Base>

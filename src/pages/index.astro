@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import Janela from '../components/Janela.astro';
+import Chamada from '../components/Chamada.astro';
+import Faq from '../components/Faq.astro';
+import Seta from '../components/Seta.astro';
+import { SITE } from '../site';
+import { FAQ_GERAL } from '../faq';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', (p) => !p.data.rascunho))
+  .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf())
+  .slice(0, 3);
+const M = SITE.midia;
+const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base
+  titulo="Nanolux SOMMAR | Proteção solar transparente para vidros, sem película"
+  descricao="O sol entra. O calor não. Nanolux é a resina transparente que reduz até 8°C na superfície do vidro, bloqueia até 99% do UV e mantém a vista. Para residências de alto padrão, lojas, franquias e empresas.">
+
+  <Janela />
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2>Transparente como vidro. Eficiente como sombra.</h2>
+        <p class="lead">O Nanolux filtra a parte do sol que esquenta e desbota, e deixa passar a luz que ilumina. Os números abaixo são os limites do produto; o resultado em cada vidro depende da orientação solar e do tipo de vidro.</p>
+      </div>
+      <div class="ficha">
+        <div><b>99%</b><span>dos raios UV bloqueados</span></div>
+        <div><b>80%</b><span>do infravermelho, a parte que aquece</span></div>
+        <div><b>84%</b><span>da luz visível preservada (VLT)</span></div>
+        <div><b>10 anos</b><span>de garantia formal</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <p class="nota" style="margin-bottom:1.25rem">Marcas e endereços onde a transparência faz parte do projeto</p>
+      <div class="marcas">
+        <div><img src={M + 'logo-mcdonalds.png'} alt="McDonald's" loading="lazy" /></div>
+        <div><img src={M + 'logo-unimed.png'} alt="Unimed" loading="lazy" /></div>
+        <div><img src={M + 'logo-alphaville.png'} alt="Alphaville" loading="lazy" /></div>
+        <div><img src={M + 'logo-amcham.png'} alt="AMCHAM Brasil" loading="lazy" /></div>
+        <div><span class="nome">AUDI</span></div>
+        <div><span class="nome">BYD</span></div>
+        <div><span class="nome">TOYOTA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2>Onde o vidro é a parte mais bonita do projeto.</h2>
+        <p class="lead">Fachadas de loja, varandas com vista para o mar, escritórios de vidro. Lugares que não podem escurecer para ficar frescos.</p>
+      </div>
+      <div class="mosaico">
+        <a class="painel" href="/residencias/">
+          <img src={M + 'segment-residencial.jpg'} alt="Varanda envidraçada com vista para o mar" loading="lazy" />
+          <div class="legenda vidro-escuro"><div><h3>Residências de alto padrão</h3><p>Varandas, coberturas e salas voltadas para o poente, com a vista intacta.</p></div><span class="ir"><Seta /></span></div>
+        </a>
+        <a class="painel" href="/comercio/">
+          <img src={M + 'segment-varejo.png'} alt="Loja com vitrine de vidro" loading="lazy" />
+          <div class="legenda vidro-escuro"><div><h3>Comércio e franquias</h3><p>Vitrine que vende, salão fresco, produto sem desbotar.</p></div><span class="ir"><Seta /></span></div>
+        </a>
+        <a class="painel" href="/empresas/">
+          <img src={M + 'segment-corporativo.png'} alt="Fachada de vidro de prédio corporativo" loading="lazy" />
+          <div class="legenda vidro-escuro"><div><h3>Empresas e instituições</h3><p>Conforto medido em fachadas inteiras de vidro.</p></div><span class="ir"><Seta /></span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco escuro luz-fundo">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2>Película é plástico colado no vidro. Nanolux vira parte dele.</h2>
+        <p class="lead">A resina é aplicada líquida e cura sobre o vidro. Não há filme para descolar, bolhar ou mudar de cor com o tempo.</p>
+      </div>
+      <div class="rolar">
+        <table class="versus">
+          <thead><tr><th></th><th><span class="marca-nano"></span>Nanolux</th><th><span class="marca-peli"></span>Película comum</th></tr></thead>
+          <tbody>
+            <tr><th>Aparência</th><td class="nano">Vidro continua transparente, até 84% de luz visível</td><td class="peli">Escurece ou espelha, conforme o modelo</td></tr>
+            <tr><th>Com o tempo</th><td class="nano">Sem bolhas, sem bordas soltando, sem tom roxo</td><td class="peli">Bolhas, descolamento e tom roxo são comuns</td></tr>
+            <tr><th>Vidros grandes</th><td class="nano">Aplicação contínua, sem emendas</td><td class="peli">Emendas visíveis entre rolos</td></tr>
+            <tr><th>Tipos de vidro</th><td class="nano">Comum, temperado, laminado, espelhado e Low-E, com avaliação</td><td class="peli">Restrições em alguns vidros</td></tr>
+            <tr><th>Garantia</th><td class="nano">10 anos, com contrato</td><td class="peli">Varia por fabricante</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="duas" style="margin-top:clamp(4rem,8vw,7rem)">
+        <div class="midia" style="aspect-ratio:16/11">
+          <video autoplay muted loop playsinline preload="none"><source src={M + 'nanolux-sem-pelicula.mp4'} type="video/mp4" /></video>
+        </div>
+        <div>
+          <h3 style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Veja a diferença no próprio vidro.</h3>
+          <p class="lead">Vídeos de teste de UV e de comparação com películas transparentes, gravados no próprio vidro.</p>
+          <div class="botoes"><a class="btn btn-vidro vidro-escuro" href={SITE.youtube} target="_blank" rel="noopener">Ver testes no YouTube</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco escuro" style="background:linear-gradient(180deg,var(--abismo),#0a2a3c)">
+    <div class="wrap">
+      <div class="cabeca">
+        <h2>1.300 m² de vidro medidos no TJPE.</h2>
+        <p class="lead">Na Escola Superior da Magistratura de Pernambuco (ESMAPE), sensores registraram 388 mil leituras de temperatura para medir o efeito do Nanolux.</p>
+      </div>
+      <div class="caso">
+        <div class="vidro-escuro"><b>&gt; 9°C</b><span>de redução máxima registrada</span></div>
+        <div class="vidro-escuro"><b>74%</b><span>menos desconforto térmico</span></div>
+        <div class="vidro-escuro"><b>10×</b><span>mais tempo dentro da faixa de conforto</span></div>
+        <div class="vidro-escuro"><b>388 mil</b><span>leituras de temperatura analisadas</span></div>
+      </div>
+      <div class="botoes"><a class="btn btn-principal" href={M + 'relatorio-tjpe.pdf'} target="_blank" rel="noopener">Ler o relatório completo</a><a class="btn btn-vidro vidro-escuro" href="/cases/">Outros cases</a></div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap duas inverte">
+      <div>
+        <hr class="fio" />
+        <h2>No McDonald's, a vitrine continua sendo a fachada.</h2>
+        <p class="lead">Em restaurantes de rede, o vidro é o convite. Com o Nanolux, o salão fica mais fresco e a marca continua visível da rua, sem película escura nem bolhas na frente da loja.</p>
+        <div class="botoes"><a class="btn btn-principal" href="/comercio/">Soluções para redes e franquias</a></div>
+      </div>
+      <div class="midia">
+        <video controls playsinline preload="metadata"><source src={M + 'case-mcdonalds.mp4'} type="video/mp4" /></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <div class="cabeca"><h2>Da foto no WhatsApp ao vidro protegido.</h2><p class="lead">Sem obra e sem tirar o vidro do lugar.</p></div>
+      <ol class="passos">
+        <li><h3>Fotos e medidas</h3><p>Você envia fotos, medidas aproximadas e a orientação do sol.</p></li>
+        <li><h3>Avaliação técnica</h3><p>Analisamos vidro, estado e acesso. Proposta em até 48 horas.</p></li>
+        <li><h3>Aplicação</h3><p>Limpeza, preparação e aplicação da resina por equipe treinada.</p></li>
+        <li><h3>Garantia</h3><p>Orientação de cura e manutenção, e 10 anos de garantia em contrato.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="bloco">
+      <div class="wrap">
+        <div class="cabeca"><h2>Do blog</h2><p class="lead" style="justify-self:end"><a href="/blog/" style="color:var(--tinta)">Ver todos os artigos</a></p></div>
+        <div class="posts">
+          {posts.map((p) => (
+            <a class="post" href={`/blog/${p.id}/`}>
+              <div class="capa">{p.data.capa && <img src={p.data.capa} alt="" loading="lazy" />}</div>
+              <span class="sobre">{p.data.categoria}, {fmt(p.data.data)}</span>
+              <h3>{p.data.titulo}</h3>
+              <p>{p.data.resumo}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Faq itens={FAQ_GERAL} />
+  <Chamada />
+</Base>
