@@ -1,38 +1,101 @@
 ---
-import PaginaSegmento from '../components/PaginaSegmento.astro';
-import { SITE } from '../site';
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import IconeWa from '../components/IconeWa.astro';
+import Clientes from '../components/Clientes.astro';
+import Versus from '../components/Versus.astro';
+import Laudo from '../components/Laudo.astro';
+import Reconhecimento from '../components/Reconhecimento.astro';
+import Chamada from '../components/Chamada.astro';
+import Faq from '../components/Faq.astro';
+import { SITE, wa } from '../site';
+
+const msg = 'Olá! Quero uma avaliação do Nanolux para a minha empresa.';
+const faq = [
+  { p: 'Atendem redes com lojas em várias cidades?', r: 'Sim. A SOMMAR atende em todo o Brasil e mantém o mesmo padrão de aplicação em todas as unidades. Clientes como McDonald\'s e Unimed já usam o Nanolux.' },
+  { p: 'Preciso fechar a loja ou o escritório?', r: 'Não necessariamente. A aplicação é planejada por áreas e pode ser feita em turno noturno, mediante combinação na proposta.' },
+  { p: 'Dá para medir a economia?', r: 'Sim. A SOMMAR faz análise térmica do ambiente, com sensores antes e depois da aplicação e relatório com gráficos. O serviço é orçado à parte.' },
+  { p: 'Muda a identidade visual da fachada?', r: 'Não. O vidro continua transparente e a comunicação visual da loja continua visível da rua.' },
+  { p: 'Atendem órgãos públicos e instituições?', r: 'Sim. Já atendemos instituições como o TJPE e o Sinduscon/PE, com documentação técnica e laudos.' },
+];
 ---
-<PaginaSegmento
-  titulo="Nanolux para empresas, escritórios e instituições | Conforto térmico medido | SOMMAR"
-  descricao="Fachadas de vidro com conforto medido: no TJPE, redução máxima acima de 9°C e 74% menos desconforto. Para escritórios, hospitais, escolas e instituições."
-  h1="Conforto térmico que aparece no relatório."
-  lead="Escritórios, hospitais, escolas e órgãos públicos com fachadas de vidro. O Nanolux reduz o calor sem mudar a arquitetura, e o resultado pode ser medido."
-  imagem={SITE.midia + 'segment-corporativo.png'}
-  mensagem="Olá! Quero avaliar o Nanolux para minha empresa/instituição."
-  problema="Fachada de vidro é bonita no projeto e quente no dia a dia."
-  dores={[
-    { t: 'Equipe com calor', d: 'Estações perto da janela ficam desconfortáveis e as pessoas fecham persianas e acendem a luz.' },
-    { t: 'Energia no topo do custo', d: 'O ar-condicionado compensa o sol que entra pelo vidro, e a conta cresce todo verão.' },
-    { t: 'Fachada que não pode mudar', d: 'Projetos arquitetônicos e prédios tombados não aceitam película escura ou espelhada.' },
-  ]}
-  solucao="Mais de 9°C de redução máxima e 74% menos desconforto no TJPE."
-  beneficios={[
-    '1.300 m² de vidro analisados na ESMAPE / TJPE',
-    '388 mil leituras de temperatura registradas por sensores',
-    '10 vezes mais tempo dentro da faixa de conforto',
-    'Fachada inalterada, com até 84% de luz visível',
-    'Menos carga no ar-condicionado e menos luz artificial durante o dia',
-    'Relatório técnico para apresentar à diretoria',
-  ]}
-  faq={[
-    { p: 'Vocês fazem medição antes e depois?', r: 'Sim. Em projetos corporativos e institucionais, podemos instalar sensores e entregar um relatório como o do TJPE.' },
-    { p: 'Atendem órgãos públicos?', r: 'Sim. Já atendemos instituições como o TJPE e fornecemos a documentação técnica necessária.' },
-    { p: 'É possível aplicar sem parar o trabalho?', r: 'Sim. A aplicação é planejada por áreas e pode acontecer fora do expediente.' },
-  ]}
->
-  <div slot="lado" class="vidro-escuro" style="border-radius:28px;padding:2.2rem">
-    <h3>Relatório ESMAPE / TJPE</h3>
-    <p style="color:#a9bfcd">Estudo de campo completo, com metodologia, gráficos e resultados por ambiente.</p>
-    <div class="botoes"><a class="btn btn-principal" href={SITE.midia + 'relatorio-tjpe.pdf'} target="_blank" rel="noopener">Baixar o relatório (PDF)</a></div>
-  </div>
-</PaginaSegmento>
+<Base
+  titulo="Nanolux para empresas | Menos ar-condicionado, vitrine transparente | SOMMAR"
+  descricao="Até 40% menos custo com ar-condicionado e vitrine sem película. Nanolux em lojas, restaurantes, escritórios, clínicas e redes como McDonald's e Unimed. Análise térmica com sensores."
+  imagem="/midia/restaurante-chica-pitanga.jpg">
+
+  <section class="hero-lp">
+    <img src="/midia/restaurante-chica-pitanga.jpg" alt="Restaurante com fachada de vidro iluminada ao entardecer" fetchpriority="high" style="object-position:30% center" />
+    <div class="wrap">
+      <h1>Sua fachada de vidro trabalhando a favor do caixa.</h1>
+      <p class="lead">Para lojas, restaurantes, escritórios, clínicas e redes. O Nanolux corta o calor que entra pelo vidro, alivia o ar-condicionado e mantém a vitrine e a marca à vista.</p>
+      <div class="botoes">
+        <a class="btn btn-wa" href={wa(msg)} target="_blank" rel="noopener"><IconeWa />Falar com um consultor</a>
+        <a class="btn btn-contorno" href="#analise">Análise térmica</a>
+      </div>
+      <div class="provas">
+        <div><b>até 40%</b><span>menos custo com ar-condicionado</span></div>
+        <div><b>+1.200</b><span>aplicações</span></div>
+        <div><b>0,87 → 0,32</b><span>ganho de calor solar (NFRC)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <Clientes />
+
+  <section class="faixa nevoa">
+    <div class="wrap">
+      <div class="cabeca"><h2>O vidro da frente é o seu melhor vendedor. E a maior entrada de calor.</h2><p class="lead">Mais da metade do calor do sol é infravermelho. É ele que o Nanolux bloqueia.</p></div>
+      <div class="dados">
+        <div><b>53%</b><span>do calor do sol vem do infravermelho</span></div>
+        <div><b>53% → 9,8%</b><span>participação do infravermelho depois do Nanolux</span></div>
+        <div><b>0%</b><span>de UV atravessando o vidro tratado</span></div>
+        <div><b>51,48%</b><span>das causas do calor reduzidas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="wrap duas">
+      <div>
+        <h2>Benefícios que aparecem na operação.</h2>
+        <ul class="beneficios">
+          <li><Icone nome="energia" /><div><b>Até 40% menos gasto com ar-condicionado</b><span>Menos calor entrando, menos tempo de compressor ligado.</span></div></li>
+          <li><Icone nome="olho" /><div><b>Vitrine e marca visíveis da rua</b><span>Até 84% de luz visível, sem película escura nem espelhada.</span></div></li>
+          <li><Icone nome="sofa" /><div><b>Produtos e mobiliário protegidos</b><span>99,9% do UV bloqueado: menos desbotamento em vitrines e salões.</span></div></li>
+          <li><Icone nome="termometro" /><div><b>Clientes e equipe confortáveis</b><span>Até 8°C a menos na temperatura perto do vidro.</span></div></li>
+        </ul>
+      </div>
+      <div class="moldura"><div class="foto retrato"><video controls playsinline preload="metadata" poster="/midia/restaurante-chica-pitanga.jpg"><source src={SITE.remoto + 'case-mcdonalds.mp4'} type="video/mp4" /></video></div><p class="nota" style="margin-top:2.2rem">Case McDonald's em vídeo</p></div>
+    </div>
+  </section>
+
+  <section class="faixa escura" id="analise">
+    <div class="wrap duas inverte">
+      <div>
+        <h2>Precisa garantir a temperatura do ambiente? A gente mede.</h2>
+        <p class="lead">A SOMMAR faz a análise térmica do seu espaço: sensores registram a temperatura antes e depois da aplicação, e você recebe um relatório com gráficos e conclusões para apresentar à diretoria.</p>
+        <p class="lead">No TJPE, foram 1.300 m² de vidro e 388 mil leituras de temperatura: redução máxima acima de 9°C e 74% menos desconforto.</p>
+        <div class="botoes"><a class="btn btn-wa" href={wa('Olá! Quero saber mais sobre a análise térmica da SOMMAR.')} target="_blank" rel="noopener"><IconeWa />Pedir análise térmica</a><a class="btn btn-contorno" href={SITE.remoto + 'relatorio-tjpe.pdf'} target="_blank" rel="noopener">Relatório TJPE</a></div>
+        <p class="nota" style="margin-top:1rem">A análise térmica é orçada separadamente.</p>
+      </div>
+      <div class="foto" style="background:#fff;padding:1rem"><img src="/midia/relatorios-analise-termica.jpg" alt="Páginas de relatórios de análise térmica da SOMMAR com tabelas e gráficos de temperatura" loading="lazy" style="object-fit:contain" /></div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="wrap duas">
+      <div class="moldura"><div class="foto paisagem"><img src="/midia/teste-sensores-rio-ave.jpg" alt="Medição com sensores no Rio Ave, vidros com e sem Nanolux" loading="lazy" /></div></div>
+      <div>
+        <h2>Rio Ave: 157 para 34 W/m² no mesmo vidro.</h2>
+        <p class="lead">No showroom de frente para o mar, o medidor de energia solar mostrou a diferença lado a lado entre vidros com e sem Nanolux.</p>
+      </div>
+    </div>
+  </section>
+
+  <Laudo />
+  <Versus />
+  <Reconhecimento />
+  <Faq itens={faq} />
+  <Chamada titulo="Vamos calcular quanto calor sai da sua operação." texto="Envie fotos da fachada e a metragem aproximada de vidro. Um consultor responde com a proposta e, se quiser, com a análise térmica." mensagem={msg} />
+</Base>

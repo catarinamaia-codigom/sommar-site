@@ -4,7 +4,7 @@ resumo: "Calor no salão, ar-condicionado no limite e produto desbotado. Três c
 data: 2026-12-02
 autora: "Equipe SOMMAR"
 categoria: "Comércio"
-capa: "https://www.sommar.eco.br/home-premium-assets/segment-varejo.png"
+capa: "/midia/restaurante-chica-pitanga.jpg"
 ---
 
 A vitrine é o vendedor que trabalha 24 horas. Mas, no verão, ela também é a maior entrada de calor da loja.

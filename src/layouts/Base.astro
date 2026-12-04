@@ -1,18 +1,19 @@
 ---
 import '../styles/global.css';
 import { SITE, wa } from '../site';
+import IconeWa from '../components/IconeWa.astro';
 
 interface Props { titulo: string; descricao: string; imagem?: string; }
-const { titulo, descricao, imagem = SITE.midia + 'og-sommar-nanolux-v7.jpg' } = Astro.props;
+const { titulo, descricao, imagem = '/midia/sala-vista-mar.jpg' } = Astro.props;
 const caminho = Astro.url.pathname;
 const canonico = new URL(caminho, SITE.url).href;
+const imagemAbs = new URL(imagem, SITE.url).href;
 
 const menu = [
-  { href: '/nanolux/', rotulo: 'Nanolux' },
   { href: '/residencias/', rotulo: 'Residências' },
-  { href: '/comercio/', rotulo: 'Comércio e franquias' },
   { href: '/empresas/', rotulo: 'Empresas' },
-  { href: '/cases/', rotulo: 'Cases' },
+  { href: '/nanolux/', rotulo: 'Nanolux' },
+  { href: '/cases/', rotulo: 'Resultados' },
   { href: '/blog/', rotulo: 'Blog' },
 ];
 
@@ -23,7 +24,7 @@ const negocio = {
   url: SITE.url,
   telephone: '+55 81 3040-3895',
   email: SITE.email,
-  image: imagem,
+  image: imagemAbs,
   address: { '@type': 'PostalAddress', streetAddress: 'Rua Paulo Guerra, 50', addressLocality: 'Recife', addressRegion: 'PE', postalCode: '50800-200', addressCountry: 'BR' },
   areaServed: 'BR',
   sameAs: [SITE.instagram, SITE.youtube, SITE.linkedin],
@@ -37,83 +38,79 @@ const negocio = {
   <title>{titulo}</title>
   <meta name="description" content={descricao} />
   <link rel="canonical" href={canonico} />
-  <meta name="theme-color" content="#071b2b" />
+  <meta name="theme-color" content="#00b09b" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="SOMMAR" />
   <meta property="og:title" content={titulo} />
   <meta property="og:description" content={descricao} />
-  <meta property="og:image" content={imagem} />
+  <meta property="og:image" content={imagemAbs} />
   <meta property="og:url" content={canonico} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <script type="application/ld+json" set:html={JSON.stringify(negocio)} />
 </head>
 <body>
   <header class="topo">
     <div class="wrap">
-      <div class="barra vidro">
-        <a class="logo" href="/" aria-label="SOMMAR, página inicial"><img src="/img/logo-sommar.png" alt="SOMMAR Soluções Sustentáveis" width="128" height="42" /></a>
-        <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
-        <nav class="menu" aria-label="Principal">
-          {menu.map((m) => <a href={m.href} aria-current={caminho.startsWith(m.href) ? 'page' : undefined}>{m.rotulo}</a>)}
-          <a class="btn btn-principal" href={wa()} target="_blank" rel="noopener">Avaliação gratuita</a>
-        </nav>
-      </div>
+      <a class="logo" href="/" aria-label="SOMMAR, página inicial"><img src="/img/logo-sommar-branco.png" alt="SOMMAR Soluções Sustentáveis" width="122" height="40" /></a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+      <nav class="menu" aria-label="Principal">
+        {menu.map((m) => <a href={m.href} aria-current={caminho.startsWith(m.href) ? 'page' : undefined}>{m.rotulo}</a>)}
+        <a class="btn btn-escuro" href={wa()} target="_blank" rel="noopener">Pedir avaliação</a>
+      </nav>
     </div>
   </header>
 
   <main><slot /></main>
 
   <footer class="rodape">
+    <div class="barra-marca"></div>
     <div class="wrap">
       <div class="cols">
         <div>
-          <img src="/img/logo-sommar-branco.png" alt="SOMMAR" width="150" height="49" />
-          <p class="grande">Luz natural, sem o calor.</p>
+          <img src="/img/logo-sommar-branco.png" alt="SOMMAR" width="140" height="46" />
+          <p class="lema">Sustentabilidade eficiente, do vidro para dentro.</p>
         </div>
         <div>
-          <h4>Soluções</h4>
-          <a href="/nanolux/">Nanolux</a>
-          <a href="/residencias/">Residências de alto padrão</a>
-          <a href="/comercio/">Comércio e franquias</a>
-          <a href="/empresas/">Empresas</a>
+          <h4>Para quem</h4>
+          <a href="/residencias/">Residências</a>
+          <a href="/empresas/">Empresas e comércio</a>
+          <a href="/contato/#parceiros">Seja parceiro</a>
         </div>
         <div>
           <h4>SOMMAR</h4>
-          <a href="/cases/">Cases</a>
+          <a href="/nanolux/">Nanolux</a>
+          <a href="/cases/">Resultados e clientes</a>
           <a href="/blog/">Blog</a>
           <a href="/contato/">Contato</a>
-          <a href="/contato/#parceiros">Seja parceiro</a>
         </div>
         <div>
           <h4>Fale com a gente</h4>
           <a href={wa()} target="_blank" rel="noopener">WhatsApp {SITE.telefone}</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          <span style="display:block;margin-bottom:.8rem">{SITE.endereco}</span>
-          <a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a>
+          <span style="display:block;margin:.2rem 0 .8rem">{SITE.endereco}</span>
+          <a href={SITE.instagram} target="_blank" rel="noopener">Instagram @sommar.eco</a>
           <a href={SITE.youtube} target="_blank" rel="noopener">YouTube</a>
           <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
       <div class="base">
-        <span>© {new Date().getFullYear()} SOMMAR Soluções Sustentáveis. Atendimento em todo o Brasil.</span>
+        <span>© {new Date().getFullYear()} SOMMAR Soluções Sustentáveis LTDA. CNPJ 28.222.310/0001-70.</span>
         <span>Resultados variam conforme orientação solar, tipo de vidro e ambiente.</span>
       </div>
     </div>
   </footer>
 
-  <a class="wa vidro" href={wa()} target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.6-.4z"/></svg><span>WhatsApp</span>
-  </a>
+  <a class="wa" href={wa()} target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><IconeWa /></a>
 
   <script>
     const b = document.querySelector('.menu-btn');
     const m = document.querySelector('.menu');
-    b?.addEventListener('click', () => { const a = m?.classList.toggle('aberto'); m?.classList.toggle('vidro', !!a); b.setAttribute('aria-expanded', String(!!a)); });
+    b?.addEventListener('click', () => { const a = m?.classList.toggle('aberto'); b.setAttribute('aria-expanded', String(!!a)); });
   </script>
 </body>
 </html>

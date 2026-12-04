@@ -1,71 +1,66 @@
 ---
 import Base from '../layouts/Base.astro';
+import Traco from '../components/Traco.astro';
+import Laudo from '../components/Laudo.astro';
+import Versus from '../components/Versus.astro';
 import Chamada from '../components/Chamada.astro';
 import Faq from '../components/Faq.astro';
-import { SITE } from '../site';
 import { FAQ_GERAL } from '../faq';
-const M = SITE.midia;
+const ficha = [
+  ['Ultravioleta (UVA, UVB e UVC)', 'bloqueio de até 99%'],
+  ['Infravermelho (900 a 11.900 nm)', 'bloqueio de até 80%'],
+  ['Infravermelho global', 'bloqueio de até 90%'],
+  ['Luz visível (VLT)', 'até 84%'],
+  ['Redução de temperatura', 'até 8°C'],
+  ['Dureza de superfície', '4H'],
+  ['Garantia', '10 anos de eficiência'],
+];
+const nfrc = [
+  ['Transmissão de luz visível', '0,92', '0,84'],
+  ['Absorção solar total (%)', '6,00', '48,5'],
+  ['Reflexão solar total (%)', '8,00', '6,1'],
+  ['Transmissão solar total (%)', '86,0', '48,2'],
+  ['Rejeição de infravermelho (%)', '16,0', '90'],
+  ['Rejeição de ultravioleta (%)', '29,0', '99,9'],
+  ['Coeficiente de ganho de calor solar', '0,87', '0,32'],
+  ['Coeficiente de sombreamento', '1,00', '0,37'],
+];
 ---
-<Base titulo="Nanolux | Resina transparente de controle solar para vidros | SOMMAR" descricao="O que é o Nanolux, como funciona, dados técnicos (UV até 99%, IR até 80%, VLT até 84%), tipos de vidro compatíveis e garantia de 10 anos.">
-  <section class="topo-pagina claro">
+<Base titulo="Nanolux | Ficha técnica da resina transparente de bloqueio solar | SOMMAR" descricao="Dados técnicos do Nanolux: UV até 99%, infravermelho até 90%, VLT 84%, dureza 4H e laudo NFRC completo. Como funciona e em quais vidros aplicar." imagem="/midia/aplicacao-ponte-recife.jpg">
+  <section class="topo-pagina">
+    <Traco espessura={40} />
     <div class="wrap">
-      <h1>Nanolux: o vidro continua vidro.</h1>
-      <p class="lead">Uma resina transparente de controle solar, aplicada líquida sobre o vidro. Depois de curada, ela filtra o infravermelho e o UV e deixa passar a luz visível.</p>
+      <h1>Nanolux: resina transparente de bloqueio solar.</h1>
+      <p class="lead">Nanotecnologia aplicada em forma líquida sobre o vidro. Depois de curada, filtra o infravermelho e o ultravioleta e deixa passar a luz visível.</p>
     </div>
   </section>
 
-  <section class="bloco" style="padding-top:0">
-    <div class="wrap">
-      <div class="ficha">
-        <div><b>até 99%</b><span>de bloqueio UV</span></div>
-        <div><b>até 80%</b><span>de redução do infravermelho</span></div>
-        <div><b>até 84%</b><span>de transmissão de luz visível (VLT)</span></div>
-        <div><b>até 8°C</b><span>a menos na superfície do vidro</span></div>
-      </div>
-      <p class="nota" style="margin-top:1.5rem">Valores máximos. O resultado varia conforme orientação solar, tipo de vidro e ambiente. A ficha técnica completa é enviada com a proposta.</p>
-    </div>
-  </section>
-
-  <section class="bloco escuro luz-fundo">
-    <div class="wrap duas">
+  <section class="faixa">
+    <div class="wrap duas" style="align-items:start">
       <div>
-        <h2>Como o sol esquenta um ambiente</h2>
-        <p class="lead">A luz do sol tem três partes. O Nanolux trata cada uma de um jeito.</p>
-        <ul class="itens">
-          <li><strong>Infravermelho</strong>: é o calor. O Nanolux reduz até 80%.</li>
-          <li><strong>Ultravioleta</strong>: desbota e envelhece. O Nanolux bloqueia até 99%.</li>
-          <li><strong>Luz visível</strong>: é o que você quer dentro de casa. O Nanolux deixa passar até 84%.</li>
-        </ul>
+        <h2>Ficha técnica</h2>
+        <div class="rolar"><table class="tecnica"><tbody>{ficha.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div>
+        <p class="nota" style="margin-top:1rem">Compatível com vidros comuns, temperados, laminados, espelhados e Low-E, com avaliação técnica prévia.</p>
       </div>
-      <div class="midia" style="aspect-ratio:1">
-        <img src={M + 'nanolux-como-funciona.png'} alt="Diagrama de como o Nanolux filtra o infravermelho e o UV" loading="lazy" />
-      </div>
+      <div class="moldura"><div class="foto retrato"><img src="/midia/aplicacao-ponte-recife.jpg" alt="Aplicador da SOMMAR aplicando Nanolux em janela com vista para a ponte estaiada do Recife" loading="lazy" style="object-position:30% center" /></div></div>
     </div>
   </section>
 
-  <section class="bloco">
+  <Laudo />
+
+  <section class="faixa nevoa">
     <div class="wrap">
-      <div class="cabeca"><h2>Compatível com os vidros de arquitetura</h2><p class="lead">Cada caso passa por avaliação técnica antes da proposta.</p></div>
-      <div class="marcas" style="grid-template-columns:repeat(5,1fr)">
-        <div><span class="nome">Comum</span></div><div><span class="nome">Temperado</span></div><div><span class="nome">Laminado</span></div><div><span class="nome">Espelhado</span></div><div><span class="nome">Low-E</span></div>
+      <div class="cabeca"><h2>Laudo NFRC completo</h2><p class="lead">Vidro simples de 3 mm, sem e com Nanolux.</p></div>
+      <div class="rolar">
+        <table class="tecnica">
+          <thead><tr><th>Medida</th><th>Vidro simples</th><th>Com Nanolux</th></tr></thead>
+          <tbody>{nfrc.map(([a, b, c]) => <tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="bloco">
-    <div class="wrap duas">
-      <div class="midia" style="aspect-ratio:16/11">
-        <video controls playsinline preload="metadata"><source src={M + 'video-sommar-aplicacao.mp4'} type="video/mp4" /></video>
-      </div>
-      <div>
-        <hr class="fio" />
-        <h2>Aplicação sem obra</h2>
-        <p class="lead">O vidro é limpo e preparado, a resina é aplicada em camada contínua e cura no próprio local. Não há corte, emenda ou retirada de vidro.</p>
-        <p class="lead">Garantia de 10 anos contra descascamento, bolhas e distorções, nas condições de aplicação, uso e conservação do contrato.</p>
-      </div>
-    </div>
-  </section>
-
+  <Versus />
   <Faq itens={FAQ_GERAL} />
   <Chamada />
 </Base>

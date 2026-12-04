@@ -1,20 +1,23 @@
 ---
 import { wa } from '../site';
+import Traco from './Traco.astro';
+import IconeWa from './IconeWa.astro';
 interface Props { titulo?: string; texto?: string; mensagem?: string; }
 const {
-  titulo = 'Mande uma foto do seu vidro. A gente diz quanto calor dá para tirar.',
-  texto = 'Avaliação técnica gratuita pelo WhatsApp. Envie fotos, medidas aproximadas e para que lado o vidro está virado. Respondemos em até 48 horas.',
+  titulo = 'Mande uma foto do seu vidro. A gente responde com a solução.',
+  texto = 'Avaliação técnica gratuita pelo WhatsApp: fotos, medidas aproximadas e para que lado o vidro está virado.',
   mensagem,
 } = Astro.props;
 ---
-<section class="bloco">
+<section class="faixa">
   <div class="wrap">
     <div class="chamada">
+      <Traco espessura={40} />
       <h2>{titulo}</h2>
       <p class="lead">{texto}</p>
       <div class="botoes">
-        <a class="btn btn-principal" href={wa(mensagem)} target="_blank" rel="noopener">Enviar fotos no WhatsApp</a>
-        <a class="btn btn-vidro vidro-escuro" href="https://www.sommar.eco.br/simulador" target="_blank" rel="noopener">Simular meu projeto</a>
+        <a class="btn btn-wa" href={wa(mensagem)} target="_blank" rel="noopener"><IconeWa />Falar no WhatsApp</a>
+        <a class="btn btn-contorno" href="https://www.sommar.eco.br/simulador" target="_blank" rel="noopener">Simular meu projeto</a>
       </div>
     </div>
   </div>

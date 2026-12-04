@@ -14,7 +14,7 @@ const artigo = { '@context': 'https://schema.org', '@type': 'BlogPosting', headl
 ---
 <Base titulo={`${post.data.titulo} | Blog SOMMAR`} descricao={post.data.resumo} imagem={post.data.capa}>
   <article>
-    <header class="topo-pagina claro" style="padding-bottom:3rem">
+    <header class="topo-pagina" style="padding-bottom:3rem">
       <div class="wrap" style="max-width:52rem">
         <p class="nota"><a href="/blog/">Blog</a> / {post.data.categoria}</p>
         <h1 style="font-size:clamp(2.4rem,5.5vw,4.4rem)">{post.data.titulo}</h1>

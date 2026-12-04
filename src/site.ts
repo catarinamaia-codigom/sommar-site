@@ -10,8 +10,10 @@ export const SITE = {
   instagram: 'https://www.instagram.com/sommar.eco/',
   youtube: 'https://www.youtube.com/@sommarsolucoes575',
   linkedin: 'https://br.linkedin.com/company/sommar',
-  // Fotos e vídeos ainda servidos pelo site atual. Ao migrar, copie para /public/midia e troque por '/midia/'.
-  midia: 'https://www.sommar.eco.br/home-premium-assets/',
+  // Fotos da SOMMAR guardadas neste repositório (public/midia).
+  midia: '/midia/',
+  // Vídeos e o relatório do TJPE ainda vêm do site atual. Antes de desligá-lo, copie para public/midia.
+  remoto: 'https://www.sommar.eco.br/home-premium-assets/',
 };
 
 export const wa = (msg = 'Olá! Quero uma avaliação gratuita do Nanolux.') =>

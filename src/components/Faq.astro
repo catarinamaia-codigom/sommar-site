@@ -1,14 +1,14 @@
 ---
 interface Props { itens: { p: string; r: string }[]; titulo?: string; }
-const { itens, titulo = 'Perguntas que sempre aparecem' } = Astro.props;
+const { itens, titulo = 'Perguntas frequentes' } = Astro.props;
 const schema = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
   mainEntity: itens.map((i) => ({ '@type': 'Question', name: i.p, acceptedAnswer: { '@type': 'Answer', text: i.r } })),
 };
 ---
-<section class="bloco claro-2">
+<section class="faixa">
   <div class="wrap cabeca" style="align-items:start">
-    <div><hr class="fio" /><h2>{titulo}</h2></div>
+    <h2>{titulo}</h2>
     <div class="faq">
       {itens.map((i) => <details><summary>{i.p}<i aria-hidden="true"></i></summary><p>{i.r}</p></details>)}
     </div>

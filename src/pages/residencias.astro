@@ -1,39 +1,102 @@
 ---
-import PaginaSegmento from '../components/PaginaSegmento.astro';
-import { SITE } from '../site';
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import IconeWa from '../components/IconeWa.astro';
+import Clientes from '../components/Clientes.astro';
+import Versus from '../components/Versus.astro';
+import Laudo from '../components/Laudo.astro';
+import Chamada from '../components/Chamada.astro';
+import Faq from '../components/Faq.astro';
+import { wa } from '../site';
+
+const msg = 'Olá! Quero uma avaliação do Nanolux para a minha casa/apartamento.';
+const faq = [
+  { p: 'O condomínio precisa aprovar?', r: 'O Nanolux não escurece nem espelha o vidro, então a fachada continua visualmente igual. Mesmo assim, recomendamos avisar a administração; enviamos a ficha técnica para facilitar.' },
+  { p: 'Funciona na cortina de vidro da varanda?', r: 'Sim. A aplicação é feita painel por painel, sem emendas, e os vidros continuam abrindo normalmente.' },
+  { p: 'Vou sentir diferença dentro de casa?', r: 'O Nanolux reduz em até 8°C a temperatura e bloqueia até 90% do infravermelho global. A sensação varia com a posição do sol e a ventilação; na avaliação dizemos o que esperar no seu caso.' },
+  { p: 'Quanto tempo leva?', r: 'Depende da metragem e do acesso aos vidros. O prazo vem informado na proposta, e a equipe é própria da SOMMAR.' },
+  { p: 'Qual é a garantia?', r: '10 anos de eficiência, conforme o contrato padrão Nanolux.' },
+];
 ---
-<PaginaSegmento
-  titulo="Nanolux para residências de alto padrão | Varandas e coberturas sem calor | SOMMAR"
-  descricao="Reduza até 8°C na superfície dos vidros da varanda, sala e cobertura sem película e sem alterar a fachada. Ideal para condomínios de alto padrão. Avaliação gratuita."
-  h1="A vista que você escolheu, sem o calor da tarde."
-  lead="Varandas envidraçadas, coberturas e salas voltadas para o poente. O Nanolux reduz o calor que entra pelo vidro sem escurecer e sem mudar a fachada do prédio."
-  imagem={SITE.midia + 'segment-residencial.jpg'}
-  mensagem="Olá! Quero avaliar o Nanolux para minha casa/apartamento."
-  problema="Quanto mais bonita a vista, mais vidro. E mais calor."
-  dores={[
-    { t: 'A varanda vira estufa', d: 'Depois das 14h, a varanda fechada com vidro fica impossível de usar justamente quando o sol está mais bonito.' },
-    { t: 'Móveis e pisos desbotando', d: 'O UV que atravessa o vidro desbota sofás, madeira, tapetes e obras de arte, devagar e sem volta.' },
-    { t: 'Película não passa no condomínio', d: 'Escurecer ou espelhar o vidro muda a fachada, e muitos condomínios não aprovam.' },
-  ]}
-  solucao="Tudo fica como o arquiteto desenhou. Só o calor fica do lado de fora."
-  beneficios={[
-    'Até 8°C a menos na superfície do vidro, com a mesma transparência',
-    'Até 99% do UV bloqueado: móveis, pisos e obras de arte protegidos',
-    'Fachada visualmente inalterada, sem tom escuro ou espelhado',
-    'Sem bolhas, sem tom roxo e sem emendas, mesmo em panos de vidro grandes',
-    'Aplicação limpa, sem retirar o vidro do lugar',
-    '10 anos de garantia em contrato',
-  ]}
-  faq={[
-    { p: 'O condomínio precisa aprovar?', r: 'Como o Nanolux não escurece nem espelha o vidro, a fachada continua visualmente igual. Mesmo assim, recomendamos avisar a administração; enviamos a ficha técnica para facilitar.' },
-    { p: 'Funciona no envidraçamento de varanda (cortina de vidro)?', r: 'Sim. A aplicação é feita painel por painel, sem emendas, e os vidros continuam abrindo normalmente.' },
-    { p: 'Vou sentir diferença dentro de casa?', r: 'A redução de até 8°C é medida na superfície do vidro. A sensação dentro do ambiente varia com a orientação solar, a ventilação e o uso do ar-condicionado. Na avaliação, dizemos o que esperar do seu caso.' },
-    { p: 'Quanto tempo leva a aplicação?', r: 'Depende da metragem e do acesso aos vidros. O prazo vem informado na proposta.' },
-  ]}
->
-  <div slot="lado" class="vidro-escuro" style="border-radius:28px;padding:2.2rem">
-    <h3>Um apartamento voltado para o poente, em Recife</h3>
-    <p style="color:#a9bfcd;margin:0">A artista Ana Lúcia Passos aplicou Nanolux nos vidros da sala e do quarto. Ela conta que os ambientes ficaram confortáveis, que quase não precisa mais do ar-condicionado e que passou a trabalhar com luz natural até as 16h nos dias de sol.</p>
-    <p style="margin:1.5rem 0 0"><a href="/cases/" style="color:#7fe0d3">Ver outros cases</a></p>
-  </div>
-</PaginaSegmento>
+<Base
+  titulo="Nanolux para residências | Varanda e sala sem calor, sem película | SOMMAR"
+  descricao="Casa fresca com a vista intacta: Nanolux reduz até 8°C, bloqueia 99% do UV e protege seus móveis, sem película e sem mudar a fachada. Avaliação gratuita pelo WhatsApp."
+  imagem="/midia/sala-jantar-piscina.jpg">
+
+  <section class="hero-lp">
+    <img src="/midia/sala-jantar-piscina.jpg" alt="Sala de jantar com grandes portas de vidro abertas para a piscina" fetchpriority="high" />
+    <div class="wrap">
+      <h1>A vista que você escolheu, sem o calor da tarde.</h1>
+      <p class="lead">Para varandas, salas e coberturas de vidro. O Nanolux bloqueia o calor e o UV do sol e deixa a casa como o arquiteto desenhou: clara, aberta e transparente.</p>
+      <div class="botoes">
+        <a class="btn btn-wa" href={wa(msg)} target="_blank" rel="noopener"><IconeWa />Avaliação gratuita</a>
+        <a class="btn btn-contorno" href="#como">Como funciona</a>
+      </div>
+      <div class="provas">
+        <div><b>até 8°C</b><span>a menos na temperatura</span></div>
+        <div><b>99%</b><span>do UV bloqueado</span></div>
+        <div><b>10 anos</b><span>de garantia</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="wrap duas">
+      <div>
+        <h2>Quanto mais bonita a vista, mais vidro. E mais calor.</h2>
+        <ul class="beneficios">
+          <li><Icone nome="sol" /><div><b>A varanda vira estufa</b><span>Depois das duas da tarde, o ambiente envidraçado fica impossível de usar.</span></div></li>
+          <li><Icone nome="sofa" /><div><b>Móveis e pisos desbotando</b><span>O UV que atravessa o vidro desbota sofás, madeira, tapetes e obras de arte.</span></div></li>
+          <li><Icone nome="olho" /><div><b>Película escurece e envelhece</b><span>Muda a fachada, faz bolha, fica roxa, e muitos condomínios não aprovam.</span></div></li>
+        </ul>
+      </div>
+      <div class="moldura"><div class="foto retrato"><img src="/midia/sala-vista-mar.jpg" alt="Sala com janelões de vidro e vista para o mar" loading="lazy" /></div></div>
+    </div>
+  </section>
+
+  <section class="faixa escura" id="como">
+    <div class="wrap">
+      <div class="cabeca"><h2>Protege o que você tem dentro de casa.</h2><p class="lead">O UV é a maior causa do desbotamento de móveis e objetos. Com o Nanolux, ele praticamente desaparece.</p></div>
+      <div class="dados">
+        <div><b>40% → 0,4%</b><span>participação do UV nas causas do desbotamento</span></div>
+        <div><b>25% → 12,5%</b><span>participação do calor nas causas do desbotamento</span></div>
+        <div><b>59,6%</b><span>das causas de desbotamento reduzidas</span></div>
+        <div><b>2×</b><span>mais vida útil para móveis e objetos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="wrap duas inverte">
+      <div>
+        <h2>Uma resina invisível, aplicada no lugar.</h2>
+        <p class="lead">A equipe SOMMAR limpa e prepara o vidro, protege as esquadrias e aplica a resina com rolo, sem tirar nada do lugar. Depois de curada, ela vira parte do vidro.</p>
+        <ul class="beneficios">
+          <li><Icone nome="bolha" /><div><b>Sem bolha, sem cola, sem resíduos</b><span>Nada de bordas soltando ou tom roxo com o tempo.</span></div></li>
+          <li><Icone nome="olho" /><div><b>Transparente de dia e de noite</b><span>Até 84% da luz visível, sem reflexo interno à noite.</span></div></li>
+          <li><Icone nome="escudo" /><div><b>10 anos de garantia</b><span>Com contrato e equipe exclusiva SOMMAR.</span></div></li>
+        </ul>
+      </div>
+      <div class="moldura"><div class="foto retrato"><img src="/midia/aplicador-rolo.jpg" alt="Aplicador da SOMMAR passando a resina Nanolux com rolo em janela com vista para a mata" loading="lazy" /></div></div>
+    </div>
+  </section>
+
+  <section class="faixa nevoa">
+    <div class="wrap">
+      <div class="cabeca"><h2>Casas e condomínios com Nanolux</h2><p class="lead">Fotos de aplicações reais da equipe SOMMAR.</p></div>
+      <div class="galeria">
+        <figure><img src="/midia/aplicacao-quiosque.jpg" alt="Aplicação de Nanolux em quiosque de madeira com portas de vidro" loading="lazy" /><figcaption>Área de lazer</figcaption></figure>
+        <figure><img src="/midia/sala-vista-mar.jpg" alt="Sala com vista para o mar" loading="lazy" /><figcaption>Sala com vista para o mar</figcaption></figure>
+        <figure><img src="/midia/aplicacao-ponte-recife.jpg" alt="Aplicação em janela com vista para a ponte estaiada do Recife" loading="lazy" style="object-position:center 30%" /><figcaption>Recife</figcaption></figure>
+        <figure><img src="/midia/medicao-uv-praia.jpg" alt="Medição de UV e energia solar em vidro de frente para a praia" loading="lazy" /><figcaption>Medição na praia</figcaption></figure>
+        <figure><img src="/midia/sala-jantar-piscina.jpg" alt="Sala de jantar com vista para a piscina" loading="lazy" /><figcaption>Sala de jantar</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <Versus />
+  <Laudo />
+  <Clientes titulo="Quem confia na SOMMAR." />
+  <Faq itens={faq} />
+  <Chamada titulo="Mande uma foto da sua varanda. A gente diz quanto calor dá para tirar." mensagem={msg} />
+</Base>

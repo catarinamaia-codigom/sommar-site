@@ -1,0 +1,23 @@
+---
+interface Props { titulo?: string; }
+const { titulo = 'Empresas que já colocaram a nossa nanotecnologia nos seus vidros.' } = Astro.props;
+const logos = [
+  ['mcdonalds', "McDonald's"], ['unimed', 'Unimed'], ['alphaville', 'Alphaville'], ['riomar', 'RioMar Trade Center'],
+  ['oncoclinicas', 'Oncoclínicas'], ['amcham-brasil', 'AMCHAM Brasil'], ['rio-ave', 'Rio Ave'], ['liferay', 'Liferay'],
+  ['bugan-atlantica-hotels', 'Bugan by Atlantica Hotels'], ['5asec', '5àsec'], ['sinduscon-pe', 'Sinduscon/PE'], ['jaqueira', 'Livraria Jaqueira'],
+  ['grupo-ocapora', 'Grupo Ocaporã'], ['royal-tenis-clube', 'Royal Tênis Clube'], ['emporio-pura-vida', 'Empório Pura Vida'], ['adega-do-futuro', 'Adega do Futuro'],
+  ['life-academia', 'Life Academia'], ['cake-and-bake', 'Cake & Bake'], ['dalla-nora', 'Dalla Nora'], ['pet-villa', 'Pet Villa Centro Veterinário'],
+  ['casa-antica', 'Casa Antica'], ['escritorio-de-midia', 'Escritório de Mídia'], ['hub-plural', 'Hub Plural'], ['cliente-20', 'Cliente SOMMAR'],
+];
+---
+<section class="faixa">
+  <div class="wrap">
+    <div class="cabeca">
+      <div><div class="numero-grande">+1.200</div><h2 style="font-size:clamp(1.7rem,3vw,2.5rem)">{titulo}</h2></div>
+      <p class="lead">Redes de restaurantes, hospitais, shoppings, hotéis, escritórios e lojas. E centenas de casas e apartamentos.</p>
+    </div>
+    <ul class="logos">
+      {logos.map(([f, n]) => <li><img src={`/midia/clientes/${f}.png`} alt={n} loading="lazy" /></li>)}
+    </ul>
+  </div>
+</section>

@@ -4,7 +4,7 @@ resumo: "As duas reduzem calor, mas envelhecem de jeitos muito diferentes. Um gu
 data: 2026-12-04
 autora: "Equipe SOMMAR"
 categoria: "Residências"
-capa: "https://www.sommar.eco.br/home-premium-assets/segment-residencial.jpg"
+capa: "/midia/sala-vista-mar.jpg"
 ---
 
 Quem fecha a varanda com vidro em Recife descobre rápido: depois das duas da tarde, ela vira uma estufa. As duas soluções mais procuradas são a película e o Nanolux. Elas parecem fazer a mesma coisa, mas não fazem.

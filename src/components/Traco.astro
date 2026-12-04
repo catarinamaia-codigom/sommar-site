@@ -1,0 +1,9 @@
+---
+// Traços arredondados do desenho do logo SOMMAR (o "S" e o anel do "O"), usados como grafismo.
+interface Props { classe?: string; espessura?: number; }
+const { classe = 'traco', espessura = 46 } = Astro.props;
+---
+<svg class={classe} viewBox="0 0 600 600" aria-hidden="true" style={`stroke-width:${espessura}`}>
+  <path d="M520 120 H250 a110 110 0 0 0 0 220 H350 a110 110 0 0 1 0 220 H80" />
+  <circle cx="470" cy="470" r="70" />
+</svg>

@@ -5,7 +5,7 @@ const posts = (await getCollection('blog', (p) => !p.data.rascunho)).sort((a, b)
 const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base titulo="Blog SOMMAR | Luz, calor e arquitetura" descricao="Artigos sobre conforto térmico, vidros, arquitetura, película x Nanolux e sustentabilidade, escritos pela equipe SOMMAR.">
-  <section class="topo-pagina claro">
+  <section class="topo-pagina">
     <div class="wrap">
       <h1>Luz, calor e arquitetura.</h1>
       <p class="lead">Notas da SOMMAR sobre vidro, conforto e o sol do Nordeste.</p>

@@ -1,0 +1,39 @@
+---
+// Dados do laudo NFRC (vidro simples de 3 mm, com e sem Nanolux).
+import Traco from './Traco.astro';
+const linhas = [
+  { rot: 'Rejeição de infravermelho', obs: 'quanto do calor fica do lado de fora', comum: 16, nano: 90, un: '%' },
+  { rot: 'Rejeição de ultravioleta', obs: 'o que desbota móveis e produtos', comum: 29, nano: 99.9, un: '%' },
+  { rot: 'Transmissão solar total', obs: 'energia do sol que atravessa o vidro', comum: 86, nano: 48.2, un: '%' },
+  { rot: 'Transmissão de luz visível', obs: 'a vista e a claridade', comum: 92, nano: 84, un: '%' },
+];
+const f = (n: number) => n.toLocaleString('pt-BR');
+---
+<section class="faixa escura">
+  <Traco espessura={60} classe="traco" />
+  <div class="wrap duas" style="align-items:start">
+    <div>
+      <h2>Medido em laboratório, comprovado no vidro.</h2>
+      <p class="lead">No laudo internacional NFRC, o mesmo vidro de 3 mm foi testado com e sem Nanolux. O calor cai pela metade e a luz continua entrando.</p>
+      <div class="dados" style="grid-template-columns:1fr 1fr;margin-top:2.5rem">
+        <div><b>0,87 → 0,32</b><span>coeficiente de ganho de calor solar (SHGC)</span></div>
+        <div><b>4H</b><span>de dureza de superfície, o dobro de uma película</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="legenda"><span><i style="background:rgba(255,255,255,.25)"></i>Vidro simples</span><span><i style="background:var(--marca)"></i>Com Nanolux</span></div>
+      <div class="barras">
+        {linhas.map((l) => (
+          <div class="barra">
+            <div class="rot">{l.rot}<span>{l.obs}</span></div>
+            <div class="trilho">
+              <div class="comum" style={`width:${l.comum}%`} data-v={`${f(l.comum)}${l.un}`}></div>
+              <div class="nano" style={`width:${l.nano}%`} data-v={`${f(l.nano)}${l.un}`}></div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="nota" style="margin-top:2rem">Fonte: laudo NFRC, International Technical Data, vidro simples de 3 mm.</p>
+    </div>
+  </div>
+</section>

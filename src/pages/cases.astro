@@ -1,55 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
+import Traco from '../components/Traco.astro';
+import Clientes from '../components/Clientes.astro';
 import Chamada from '../components/Chamada.astro';
 import { SITE } from '../site';
-const M = SITE.midia;
-const T = 'https://www.sommar.eco.br/tamplates/assets_T/';
-const clientes = [
-  { nome: 'Bolacha Discos e Coisas', tipo: 'Loja', img: T + 'sommar-bolacha-02%20(1).jpg' },
-  { nome: 'Sinduscon/PE', tipo: 'Institucional', img: T + 'sommar-sinduscon-1%20(1).jpg' },
-  { nome: 'Ecowork', tipo: 'Escritório', img: T + 'sommar-ecowork-02%20(1).jpg' },
-  { nome: 'Livraria Jaqueira', tipo: 'Loja', img: T + 'sommar-jaqueira-1%20(1).jpg' },
-  { nome: 'Casa Antica', tipo: 'Loja', img: T + 'sommar-casa-antica%20(2).jpg' },
-  { nome: 'Empório Pura Vida', tipo: 'Loja', img: T + 'sommar-pura-vida-3.jpg' },
-];
 ---
-<Base titulo="Cases Nanolux | Resultados medidos em projetos reais | SOMMAR" descricao="Mais de 1.200 projetos com Nanolux: TJPE, McDonald's, lojas e residências. Veja resultados medidos e quem já aplicou.">
-  <section class="topo-pagina claro">
+<Base titulo="Resultados e clientes | Nanolux SOMMAR" descricao="Mais de 1.200 aplicações de Nanolux. TJPE com redução acima de 9°C, Rio Ave de 157 para 34 W/m², e clientes como McDonald's, Unimed e RioMar." imagem="/midia/teste-sensores-rio-ave.jpg">
+  <section class="topo-pagina">
+    <Traco espessura={40} />
     <div class="wrap">
-      <h1>Mais de 1.200 projetos. Alguns deles medidos de perto.</h1>
-      <p class="lead">De apartamentos no poente a fachadas inteiras de instituições públicas.</p>
+      <h1>Resultados medidos, não prometidos.</h1>
+      <p class="lead">Sensores de temperatura, de UV e de energia solar mostram o efeito do Nanolux no vidro de cada cliente.</p>
     </div>
   </section>
 
-  <section class="bloco escuro" style="background:linear-gradient(180deg,var(--abismo),#0a2a3c)">
+  <section class="faixa escura">
     <div class="wrap">
-      <div class="cabeca"><h2>ESMAPE / TJPE</h2><p class="lead">1.300 m² de vidro, 388 mil leituras de temperatura.</p></div>
-      <div class="caso">
-        <div class="vidro-escuro"><b>&gt; 9°C</b><span>de redução máxima registrada</span></div>
-        <div class="vidro-escuro"><b>74%</b><span>menos desconforto térmico</span></div>
-        <div class="vidro-escuro"><b>10×</b><span>mais tempo em conforto</span></div>
-        <div class="vidro-escuro"><b>1.300 m²</b><span>de vidro analisados</span></div>
+      <div class="cabeca"><h2>ESMAPE / TJPE</h2><p class="lead">1.300 m² de vidro e 388 mil leituras de temperatura na Escola Superior da Magistratura de Pernambuco.</p></div>
+      <div class="dados">
+        <div><b>&gt; 9°C</b><span>de redução máxima registrada</span></div>
+        <div><b>74%</b><span>menos desconforto térmico</span></div>
+        <div><b>10×</b><span>mais tempo em conforto</span></div>
+        <div><b>388 mil</b><span>leituras de temperatura</span></div>
       </div>
-      <div class="botoes"><a class="btn btn-principal" href={M + 'relatorio-tjpe.pdf'} target="_blank" rel="noopener">Ler o relatório completo</a></div>
+      <div class="botoes"><a class="btn btn-wa" href={SITE.remoto + 'relatorio-tjpe.pdf'} target="_blank" rel="noopener">Ler o relatório completo</a></div>
     </div>
   </section>
 
-  <section class="bloco">
+  <section class="faixa">
+    <div class="wrap duas">
+      <div class="moldura"><div class="foto paisagem"><img src="/midia/teste-sensores-rio-ave.jpg" alt="Medição com sensores no Rio Ave" loading="lazy" /></div></div>
+      <div><h2>Rio Ave</h2><p class="lead">Showroom de frente para o mar. Energia solar atravessando o vidro: 157 W/m² sem Nanolux, 34 W/m² com Nanolux.</p></div>
+    </div>
+  </section>
+
+  <section class="faixa">
     <div class="wrap duas inverte">
-      <div><hr class="fio" /><h2>McDonald's</h2><p class="lead">Salão mais fresco e vitrine transparente em restaurante de rede.</p></div>
-      <div class="midia"><video controls playsinline preload="metadata"><source src={M + 'case-mcdonalds.mp4'} type="video/mp4" /></video></div>
+      <div class="moldura"><div class="foto paisagem"><img src="/midia/medicao-uv-praia.jpg" alt="Medidores de UV e energia solar antes e depois do Nanolux em vidro de frente para a praia" loading="lazy" /></div></div>
+      <div><h2>De frente para o mar</h2><p class="lead">Transmissão de UV de 33,6% para 3,9%, e energia solar de 444 para 176 W/m², medidos no mesmo vidro antes e depois da aplicação.</p></div>
     </div>
   </section>
 
-  <section class="bloco">
-    <div class="wrap">
-      <div class="cabeca"><h2>Lojas e escritórios em Recife</h2></div>
-      <div class="posts">
-        {clientes.map((c) => (
-          <div class="post"><div class="capa"><img src={c.img} alt={c.nome} loading="lazy" /></div><span class="sobre">{c.tipo}</span><h3>{c.nome}</h3></div>
-        ))}
-      </div>
+  <section class="faixa">
+    <div class="wrap duas">
+      <div class="moldura"><div class="foto retrato"><video controls playsinline preload="metadata" poster="/midia/restaurante-chica-pitanga.jpg"><source src={SITE.remoto + 'case-mcdonalds.mp4'} type="video/mp4" /></video></div></div>
+      <div><h2>McDonald's</h2><p class="lead">Salão mais fresco e vitrine transparente em restaurante de rede.</p></div>
     </div>
   </section>
+
+  <Clientes />
   <Chamada />
 </Base>
