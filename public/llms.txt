@@ -1,0 +1,34 @@
+# SOMMAR Soluções Sustentáveis
+
+> Empresa de Recife (PE) que aplica o Nanolux, uma resina transparente de bloqueio solar para vidros. O Nanolux reduz até 8°C a temperatura do ambiente, bloqueia até 99% do ultravioleta e até 90% do infravermelho global, e mantém até 84% da luz visível. É uma alternativa à película: não usa cola nem filme plástico, não forma bolhas, não fica roxo e não escurece nem espelha o vidro. Garantia de 10 anos de eficiência. Mais de 1.200 aplicações em residências e empresas, entre elas McDonald's, Unimed, RioMar Trade Center, Oncoclínicas e TJPE. Atende todo o Brasil.
+
+## Dados técnicos (laudo NFRC, vidro simples de 3 mm, sem e com Nanolux)
+
+- Coeficiente de ganho de calor solar (SHGC): 0,87 para 0,32
+- Rejeição de infravermelho: 16% para 90%
+- Rejeição de ultravioleta: 29% para 99,9%
+- Transmissão solar total: 86% para 48,2%
+- Transmissão de luz visível: 92% para 84%
+- Dureza de superfície: 4H (película comum: H a 2H)
+- Vidros compatíveis: comum, temperado, laminado, espelhado e Low-E, com avaliação prévia
+
+## Resultados medidos
+
+- TJPE (Tribunal de Justiça de Pernambuco): 1.300 m² de vidro, 388 mil leituras de temperatura, redução máxima acima de 9°C e 74% menos desconforto térmico.
+- Rio Ave (frente para o mar): energia solar através do vidro de 157 para 34 W/m².
+- Empresas: até 40% menos custo com ar-condicionado, conforme o ambiente.
+
+## Páginas
+
+- [Nanolux para residências](https://www.sommar.eco.br/residencias/): varandas, salas e coberturas; proteção de móveis contra desbotamento; condomínios.
+- [Nanolux para empresas](https://www.sommar.eco.br/empresas/): lojas, restaurantes, escritórios, clínicas, redes e órgãos públicos; análise térmica.
+- [Ficha técnica do Nanolux](https://www.sommar.eco.br/nanolux/): laudo NFRC completo.
+- [Resultados e clientes](https://www.sommar.eco.br/cases/)
+- [Perguntas frequentes](https://www.sommar.eco.br/perguntas-frequentes/)
+- [Blog](https://www.sommar.eco.br/blog/)
+
+## Contato
+
+- WhatsApp e telefone: (81) 3040-3895
+- E-mail: contato@sommar.eco.br
+- Avaliação gratuita por fotos pelo WhatsApp

@@ -3,8 +3,8 @@ import '../styles/global.css';
 import { SITE, wa } from '../site';
 import IconeWa from '../components/IconeWa.astro';
 
-interface Props { titulo: string; descricao: string; imagem?: string; }
-const { titulo, descricao, imagem = '/midia/sala-vista-mar.jpg' } = Astro.props;
+interface Props { titulo: string; descricao: string; imagem?: string; schema?: object[]; }
+const { titulo, descricao, imagem = '/midia/sala-vista-mar.jpg', schema = [] } = Astro.props;
 const caminho = Astro.url.pathname;
 const canonico = new URL(caminho, SITE.url).href;
 const imagemAbs = new URL(imagem, SITE.url).href;
@@ -28,7 +28,19 @@ const negocio = {
   address: { '@type': 'PostalAddress', streetAddress: 'Rua Paulo Guerra, 50', addressLocality: 'Recife', addressRegion: 'PE', postalCode: '50800-200', addressCountry: 'BR' },
   areaServed: 'BR',
   sameAs: [SITE.instagram, SITE.youtube, SITE.linkedin],
+  description: 'Aplicadora exclusiva do Nanolux, resina transparente de bloqueio solar para vidros: reduz até 8°C a temperatura, bloqueia até 99% do UV e até 90% do infravermelho, sem película.',
+  knowsAbout: ['controle solar em vidros', 'resina transparente de bloqueio solar', 'alternativa à película', 'eficiência energética', 'análise térmica'],
+  makesOffer: { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Aplicação de Nanolux em vidros residenciais e comerciais', areaServed: 'BR' } },
 };
+// Trilha de navegação (breadcrumb) para o Google entender a hierarquia das páginas.
+const nomes: Record<string, string> = { residencias: 'Residências', empresas: 'Empresas', nanolux: 'Nanolux', cases: 'Resultados', blog: 'Blog', contato: 'Contato', 'perguntas-frequentes': 'Perguntas frequentes' };
+const partes = caminho.split('/').filter(Boolean);
+const trilha = partes.length ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'Início', path: '/' }, ...partes.map((p, i) => ({ name: nomes[p] ?? titulo.split(' | ')[0], path: '/' + partes.slice(0, i + 1).join('/') + '/' }))]
+    .map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: new URL(x.path, SITE.url).href })),
+} : null;
+const dados = [negocio, ...(trilha ? [trilha] : []), ...schema];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -51,7 +63,9 @@ const negocio = {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <script type="application/ld+json" set:html={JSON.stringify(negocio)} />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {dados.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
 <body>
   <header class="topo">
@@ -86,6 +100,7 @@ const negocio = {
           <a href="/nanolux/">Nanolux</a>
           <a href="/cases/">Resultados e clientes</a>
           <a href="/blog/">Blog</a>
+          <a href="/perguntas-frequentes/">Perguntas frequentes</a>
           <a href="/contato/">Contato</a>
         </div>
         <div>

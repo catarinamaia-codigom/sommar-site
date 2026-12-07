@@ -25,8 +25,15 @@ const nfrc = [
   ['Coeficiente de ganho de calor solar', '0,87', '0,32'],
   ['Coeficiente de sombreamento', '1,00', '0,37'],
 ];
+const produto = {
+  '@context': 'https://schema.org', '@type': 'Product', name: 'Nanolux',
+  description: 'Resina transparente de bloqueio solar aplicada em forma líquida sobre o vidro. Reduz até 8°C a temperatura, bloqueia até 99% do UV e até 90% do infravermelho global, mantendo até 84% da luz visível. Alternativa à película, sem cola, sem bolhas e sem escurecer.',
+  brand: { '@type': 'Brand', name: 'Nanolux' },
+  image: 'https://www.sommar.eco.br/midia/aplicacao-ponte-recife.jpg',
+  additionalProperty: [...ficha.map(([a, b]) => ({ '@type': 'PropertyValue', name: a, value: b })), ...nfrc.map(([a, , c]) => ({ '@type': 'PropertyValue', name: a + ' (laudo NFRC, com Nanolux)', value: c }))],
+};
 ---
-<Base titulo="Nanolux | Ficha técnica da resina transparente de bloqueio solar | SOMMAR" descricao="Dados técnicos do Nanolux: UV até 99%, infravermelho até 90%, VLT 84%, dureza 4H e laudo NFRC completo. Como funciona e em quais vidros aplicar." imagem="/midia/aplicacao-ponte-recife.jpg">
+<Base schema={[produto]} titulo="Nanolux | Ficha técnica da resina transparente de bloqueio solar | SOMMAR" descricao="Dados técnicos do Nanolux: UV até 99%, infravermelho até 90%, VLT 84%, dureza 4H e laudo NFRC completo. Como funciona e em quais vidros aplicar." imagem="/midia/aplicacao-ponte-recife.jpg">
   <section class="topo-pagina">
     <Traco espessura={40} />
     <div class="wrap">
@@ -61,6 +68,6 @@ const nfrc = [
   </section>
 
   <Versus />
-  <Faq itens={FAQ_GERAL} />
+  <Faq grupos={FAQ_GERAL.slice(0, 3)} />
   <Chamada />
 </Base>

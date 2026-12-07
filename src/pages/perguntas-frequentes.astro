@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Traco from '../components/Traco.astro';
+import Faq from '../components/Faq.astro';
+import Chamada from '../components/Chamada.astro';
+import { FAQ_GERAL, FAQ_RESIDENCIAS, FAQ_EMPRESAS, type Grupo } from '../faq';
+const todos: Grupo[] = [
+  ...FAQ_GERAL,
+  ...FAQ_RESIDENCIAS.map((g) => ({ ...g, tema: `Residências: ${g.tema.toLowerCase()}` })),
+  ...FAQ_EMPRESAS.map((g) => ({ ...g, tema: `Empresas: ${g.tema.toLowerCase()}` })),
+];
+---
+<Base titulo="Perguntas frequentes sobre o Nanolux | SOMMAR" descricao="Respostas diretas sobre o Nanolux, a resina transparente de bloqueio solar: diferença para a película, redução de temperatura, UV, condomínio, empresas, garantia e preço.">
+  <section class="topo-pagina">
+    <Traco espessura={40} />
+    <div class="wrap">
+      <h1>Perguntas frequentes sobre o Nanolux</h1>
+      <p class="lead">As dúvidas que mais chegam no nosso WhatsApp, de quem mora e de quem tem empresa.</p>
+    </div>
+  </section>
+  <Faq grupos={todos} titulo="Tudo o que perguntam" texto="Escolha um tema ou role a página." />
+  <Chamada />
+</Base>

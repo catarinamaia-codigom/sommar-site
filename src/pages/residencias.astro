@@ -8,15 +8,10 @@ import Laudo from '../components/Laudo.astro';
 import Chamada from '../components/Chamada.astro';
 import Faq from '../components/Faq.astro';
 import { wa } from '../site';
+import { FAQ_RESIDENCIAS } from '../faq';
+import Adeus from '../components/Adeus.astro';
 
 const msg = 'Olá! Quero uma avaliação do Nanolux para a minha casa/apartamento.';
-const faq = [
-  { p: 'O condomínio precisa aprovar?', r: 'O Nanolux não escurece nem espelha o vidro, então a fachada continua visualmente igual. Mesmo assim, recomendamos avisar a administração; enviamos a ficha técnica para facilitar.' },
-  { p: 'Funciona na cortina de vidro da varanda?', r: 'Sim. A aplicação é feita painel por painel, sem emendas, e os vidros continuam abrindo normalmente.' },
-  { p: 'Vou sentir diferença dentro de casa?', r: 'O Nanolux reduz em até 8°C a temperatura e bloqueia até 90% do infravermelho global. A sensação varia com a posição do sol e a ventilação; na avaliação dizemos o que esperar no seu caso.' },
-  { p: 'Quanto tempo leva?', r: 'Depende da metragem e do acesso aos vidros. O prazo vem informado na proposta, e a equipe é própria da SOMMAR.' },
-  { p: 'Qual é a garantia?', r: '10 anos de eficiência, conforme o contrato padrão Nanolux.' },
-];
 ---
 <Base
   titulo="Nanolux para residências | Varanda e sala sem calor, sem película | SOMMAR"
@@ -26,19 +21,22 @@ const faq = [
   <section class="hero-lp">
     <img src="/midia/sala-jantar-piscina.jpg" alt="Sala de jantar com grandes portas de vidro abertas para a piscina" fetchpriority="high" />
     <div class="wrap">
-      <h1>A vista que você escolheu, sem o calor da tarde.</h1>
-      <p class="lead">Para varandas, salas e coberturas de vidro. O Nanolux bloqueia o calor e o UV do sol e deixa a casa como o arquiteto desenhou: clara, aberta e transparente.</p>
+      <h1>Reduza até 8°C na sua casa, sem perder a vista.</h1>
+      <p class="sub">Resina transparente de bloqueio solar para varandas, salas e coberturas.</p>
+      <p class="lead">O Nanolux bloqueia o calor e o UV do sol e deixa a casa como o arquiteto desenhou: clara, aberta e transparente.</p>
       <div class="botoes">
         <a class="btn btn-wa" href={wa(msg)} target="_blank" rel="noopener"><IconeWa />Avaliação gratuita</a>
         <a class="btn btn-contorno" href="#como">Como funciona</a>
       </div>
       <div class="provas">
-        <div><b>até 8°C</b><span>a menos na temperatura</span></div>
+        <div><b>84%</b><span>da luz visível continua entrando</span></div>
         <div><b>99%</b><span>do UV bloqueado</span></div>
         <div><b>10 anos</b><span>de garantia</span></div>
       </div>
     </div>
   </section>
+
+  <Adeus />
 
   <section class="faixa">
     <div class="wrap duas">
@@ -97,6 +95,6 @@ const faq = [
   <Versus />
   <Laudo />
   <Clientes titulo="Quem confia na SOMMAR." />
-  <Faq itens={faq} />
+  <Faq grupos={FAQ_RESIDENCIAS} titulo="O que os clientes perguntam sobre a casa" mensagem={msg} />
   <Chamada titulo="Mande uma foto da sua varanda. A gente diz quanto calor dá para tirar." mensagem={msg} />
 </Base>

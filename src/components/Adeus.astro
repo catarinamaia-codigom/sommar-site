@@ -1,0 +1,21 @@
+---
+// Cartão que sobe sobre o hero: os problemas da película que o Nanolux elimina.
+interface Props { titulo?: string; }
+const { titulo = 'Adeus aos problemas das películas tradicionais.' } = Astro.props;
+const itens = [
+  ['Bolhas e bordas soltando', 'Sem cola e sem filme plástico.'],
+  ['Vidro roxo e manchado', 'A resina não muda de cor com o tempo.'],
+  ['Ambiente escuro ou espelhado', 'Até 84% da luz visível continua entrando.'],
+  ['Troca a cada 4 ou 5 anos', '10 anos de garantia de eficiência.'],
+];
+---
+<section class="adeus-faixa">
+  <div class="wrap">
+    <div class="adeus">
+      <h2>{titulo}</h2>
+      <ul>
+        {itens.map(([a, b]) => <li><s>{a}</s><span>{b}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>

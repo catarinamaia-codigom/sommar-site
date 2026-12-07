@@ -9,6 +9,7 @@ import Versus from '../components/Versus.astro';
 import Reconhecimento from '../components/Reconhecimento.astro';
 import Chamada from '../components/Chamada.astro';
 import Faq from '../components/Faq.astro';
+import Adeus from '../components/Adeus.astro';
 import { wa } from '../site';
 import { FAQ_GERAL } from '../faq';
 import { getCollection } from 'astro:content';
@@ -25,8 +26,9 @@ const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 
   <section class="hero">
     <Traco espessura={34} />
     <div class="hero-txt">
-      <h1>Menos calor.<br />A mesma vista.</h1>
-      <p class="lead">Nanolux é uma resina transparente aplicada direto no vidro. Bloqueia o calor e o UV do sol, sem película, sem escurecer e sem mudar a fachada.</p>
+      <h1 class="h1-graus"><span>Reduza até</span><b>8°C</b><span>de temperatura com Nanolux.</span></h1>
+      <p class="sub">Resina transparente de bloqueio solar, aplicada direto no seu vidro.</p>
+      <p class="lead">Bloqueia o calor e o UV do sol sem escurecer, sem espelhar e sem mudar a fachada.</p>
       <div class="botoes">
         <a class="btn btn-wa" href={wa()} target="_blank" rel="noopener"><IconeWa />Avaliação gratuita</a>
         <a class="btn btn-contorno" href="#caminhos">Para casa ou empresa</a>
@@ -35,8 +37,10 @@ const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 
     <div class="hero-foto">
       <img src="/midia/sala-vista-mar.jpg" alt="Sala com janelas de vidro e vista para o mar, com Nanolux" fetchpriority="high" />
     </div>
-    <div class="selo"><b>até 8°C</b><span>a menos na<br />temperatura</span></div>
+    <div class="selo"><b>99%</b><span>do UV<br />bloqueado</span></div>
   </section>
+
+  <Adeus />
 
   <section class="faixa" id="caminhos">
     <div class="wrap">
@@ -107,6 +111,6 @@ const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 
     </section>
   )}
 
-  <Faq itens={FAQ_GERAL} />
+  <Faq grupos={FAQ_GERAL} />
   <Chamada />
 </Base>

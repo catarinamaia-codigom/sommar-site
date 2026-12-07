@@ -9,15 +9,10 @@ import Reconhecimento from '../components/Reconhecimento.astro';
 import Chamada from '../components/Chamada.astro';
 import Faq from '../components/Faq.astro';
 import { SITE, wa } from '../site';
+import { FAQ_EMPRESAS } from '../faq';
+import Adeus from '../components/Adeus.astro';
 
 const msg = 'Olá! Quero uma avaliação do Nanolux para a minha empresa.';
-const faq = [
-  { p: 'Atendem redes com lojas em várias cidades?', r: 'Sim. A SOMMAR atende em todo o Brasil e mantém o mesmo padrão de aplicação em todas as unidades. Clientes como McDonald\'s e Unimed já usam o Nanolux.' },
-  { p: 'Preciso fechar a loja ou o escritório?', r: 'Não necessariamente. A aplicação é planejada por áreas e pode ser feita em turno noturno, mediante combinação na proposta.' },
-  { p: 'Dá para medir a economia?', r: 'Sim. A SOMMAR faz análise térmica do ambiente, com sensores antes e depois da aplicação e relatório com gráficos. O serviço é orçado à parte.' },
-  { p: 'Muda a identidade visual da fachada?', r: 'Não. O vidro continua transparente e a comunicação visual da loja continua visível da rua.' },
-  { p: 'Atendem órgãos públicos e instituições?', r: 'Sim. Já atendemos instituições como o TJPE e o Sinduscon/PE, com documentação técnica e laudos.' },
-];
 ---
 <Base
   titulo="Nanolux para empresas | Menos ar-condicionado, vitrine transparente | SOMMAR"
@@ -27,19 +22,22 @@ const faq = [
   <section class="hero-lp">
     <img src="/midia/restaurante-chica-pitanga.jpg" alt="Restaurante com fachada de vidro iluminada ao entardecer" fetchpriority="high" style="object-position:30% center" />
     <div class="wrap">
-      <h1>Sua fachada de vidro trabalhando a favor do caixa.</h1>
-      <p class="lead">Para lojas, restaurantes, escritórios, clínicas e redes. O Nanolux corta o calor que entra pelo vidro, alivia o ar-condicionado e mantém a vitrine e a marca à vista.</p>
+      <h1>Reduza até 8°C no salão e até 40% no ar-condicionado.</h1>
+      <p class="sub">Resina transparente de bloqueio solar para lojas, restaurantes, escritórios, clínicas e redes.</p>
+      <p class="lead">O Nanolux corta o calor que entra pelo vidro e mantém a vitrine e a marca à vista.</p>
       <div class="botoes">
         <a class="btn btn-wa" href={wa(msg)} target="_blank" rel="noopener"><IconeWa />Falar com um consultor</a>
         <a class="btn btn-contorno" href="#analise">Análise térmica</a>
       </div>
       <div class="provas">
-        <div><b>até 40%</b><span>menos custo com ar-condicionado</span></div>
+        <div><b>99%</b><span>do UV bloqueado na vitrine</span></div>
         <div><b>+1.200</b><span>aplicações</span></div>
         <div><b>0,87 → 0,32</b><span>ganho de calor solar (NFRC)</span></div>
       </div>
     </div>
   </section>
+
+  <Adeus titulo="Vitrine sem película: sem bolha, sem roxo, sem troca." />
 
   <Clientes />
 
@@ -96,6 +94,6 @@ const faq = [
   <Laudo />
   <Versus />
   <Reconhecimento />
-  <Faq itens={faq} />
+  <Faq grupos={FAQ_EMPRESAS} titulo="O que gestores perguntam antes de fechar" mensagem={msg} />
   <Chamada titulo="Vamos calcular quanto calor sai da sua operação." texto="Envie fotos da fachada e a metragem aproximada de vidro. Um consultor responde com a proposta e, se quiser, com a análise térmica." mensagem={msg} />
 </Base>

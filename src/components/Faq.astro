@@ -1,17 +1,43 @@
 ---
-interface Props { itens: { p: string; r: string }[]; titulo?: string; }
-const { itens, titulo = 'Perguntas frequentes' } = Astro.props;
-const schema = {
+import type { Grupo } from '../faq';
+import { wa } from '../site';
+import IconeWa from './IconeWa.astro';
+interface Props { grupos: Grupo[]; titulo?: string; texto?: string; mensagem?: string; schema?: boolean; }
+const {
+  grupos,
+  titulo = 'Perguntas que os clientes fazem',
+  texto = 'Reunimos as dúvidas que mais chegam no nosso WhatsApp, com respostas diretas.',
+  mensagem = 'Olá! Tenho uma dúvida sobre o Nanolux.',
+  schema = true,
+} = Astro.props;
+const dados = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
-  mainEntity: itens.map((i) => ({ '@type': 'Question', name: i.p, acceptedAnswer: { '@type': 'Answer', text: i.r } })),
+  mainEntity: grupos.flatMap((g) => g.itens).map((i) => ({ '@type': 'Question', name: i.p, acceptedAnswer: { '@type': 'Answer', text: i.r } })),
 };
+const ancora = (t: string) => 'faq-' + t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
-<section class="faixa">
-  <div class="wrap cabeca" style="align-items:start">
-    <h2>{titulo}</h2>
+<section class="faixa faq-bloco" id="perguntas">
+  <div class="wrap faq-grade">
+    <aside>
+      <h2>{titulo}</h2>
+      <p class="lead">{texto}</p>
+      <nav class="temas" aria-label="Temas das perguntas">
+        {grupos.map((g) => <a href={'#' + ancora(g.tema)}>{g.tema}</a>)}
+      </nav>
+      <div class="faq-pergunte">
+        <b>Não achou a sua?</b>
+        <span>Pergunte direto para a equipe.</span>
+        <a class="btn btn-escuro" href={wa(mensagem)} target="_blank" rel="noopener"><IconeWa />Perguntar no WhatsApp</a>
+      </div>
+    </aside>
     <div class="faq">
-      {itens.map((i) => <details><summary>{i.p}<i aria-hidden="true"></i></summary><p>{i.r}</p></details>)}
+      {grupos.map((g) => (
+        <div class="faq-grupo" id={ancora(g.tema)}>
+          <h3>{g.tema}</h3>
+          {g.itens.map((i) => <details><summary>{i.p}<i aria-hidden="true"></i></summary><p>{i.r}</p></details>)}
+        </div>
+      ))}
     </div>
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(dados)} />}
 </section>

@@ -326,3 +326,56 @@ strong { font-weight: 600; }
   .caminho::before { background: linear-gradient(180deg, rgba(4, 24, 33, .05) 15%, rgba(4, 24, 33, .92) 75%); }
   .caminho .txt { padding: 1.6rem; }
 }
+
+/* ===== v3: fluidez, sobreposições e hero com 8°C ===== */
+:root { --curva: clamp(24px, 3.5vw, 48px); }
+.faixa { padding-block: clamp(4rem, 7vw, 6.5rem); background: #fff; }
+.faixa + .faixa, .adeus-faixa + .faixa { margin-top: calc(-1 * var(--curva)); border-radius: var(--curva) var(--curva) 0 0; z-index: 1; }
+.faixa.nevoa, .faq-bloco { background: var(--nevoa); }
+.cabeca { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+/* Hero: o número é o protagonista */
+.h1-graus { display: flex; flex-direction: column; margin-bottom: .35em; }
+.h1-graus span { font-size: clamp(1.7rem, 3.2vw, 2.6rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+.h1-graus b { font-size: clamp(7rem, 17vw, 13.5rem); font-weight: 600; letter-spacing: -.065em; line-height: .82; margin: .05em 0 .08em -.04em; }
+.hero .sub, .hero-lp .sub { font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 500; line-height: 1.3; color: #fff; max-width: 22em; margin-bottom: .6em; }
+.hero-txt { padding-bottom: 8rem; }
+.selo { bottom: 7.5rem; }
+.hero-lp .wrap { padding-bottom: clamp(7rem, 11vw, 9rem); }
+
+/* Cartão "Adeus à película" subindo sobre o hero */
+.adeus-faixa { position: relative; z-index: 5; margin-top: -5rem; }
+.adeus { background: #fff; border-radius: 32px; padding: clamp(1.6rem, 3vw, 2.4rem) clamp(1.6rem, 3vw, 2.8rem); box-shadow: 0 40px 80px -40px rgba(4, 24, 33, .45); display: grid; grid-template-columns: .9fr 2fr; gap: 1.5rem 3rem; align-items: center; }
+.adeus h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); margin: 0; }
+.adeus ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.adeus li { border-left: 3px solid; border-image: var(--marca) 1; padding-left: 1rem; }
+.adeus s { display: block; font-weight: 600; color: var(--tinta); text-decoration-color: #e2574c; text-decoration-thickness: 2px; margin-bottom: .3rem; line-height: 1.25; }
+.adeus span { font-size: .92rem; color: var(--cinza); line-height: 1.4; display: block; }
+.adeus-faixa + .faixa { margin-top: 0; border-radius: 0; padding-top: clamp(3rem, 5vw, 4.5rem); }
+@media (max-width: 1000px) { .adeus { grid-template-columns: 1fr; } .adeus ul { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .adeus ul { grid-template-columns: 1fr; gap: .9rem; } .adeus-faixa { margin-top: -3rem; } }
+
+/* Foto que invade a seção anterior */
+@media (min-width: 861px) { .invade { align-self: start; margin-top: calc(-1 * clamp(8rem, 12vw, 11rem)); } }
+
+/* Perguntas frequentes em grupos */
+.faq-grade { display: grid; grid-template-columns: .85fr 1.4fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.faq-grade aside { position: sticky; top: 2rem; }
+.temas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0; }
+.temas a { text-decoration: none; background: #fff; border: 1px solid var(--linha); border-radius: 999px; padding: .5rem 1rem; font-size: .95rem; font-weight: 500; }
+.temas a:hover { border-color: var(--agua); color: #078a7b; }
+.faq-pergunte { background: var(--marca-escura); color: #cfe1e6; border-radius: 24px; padding: 1.5rem; display: grid; gap: .3rem; justify-items: start; }
+.faq-pergunte b { color: #fff; font-size: 1.2rem; }
+.faq-pergunte .btn { margin-top: .9rem; background: #fff; color: var(--tinta); }
+.faq-pergunte .btn svg { fill: #1fbd5b; }
+.faq-grupo { background: #fff; border-radius: 28px; padding: .6rem clamp(1.2rem, 3vw, 2rem) 0; margin-bottom: 1rem; scroll-margin-top: 2rem; }
+.faq-grupo h3 { font-size: 1rem; font-weight: 600; margin: 1.2rem 0 .2rem; color: #078a7b; letter-spacing: 0; }
+.faq-grupo details:last-child { border-bottom: 0; }
+.faq summary { font-size: 1.12rem; }
+@media (max-width: 860px) { .faq-grade { grid-template-columns: 1fr; } .faq-grade aside { position: static; } }
+@media (max-width: 760px) { .selo { bottom: 4.5rem; } .hero-txt { padding-bottom: 3rem; } }
+.faixa.chamada-faixa { background: transparent; margin-top: calc(-1 * clamp(3rem, 6vw, 5.5rem)); padding-top: 0; border-radius: 0; z-index: 2; }
+.clientes-faixa .logos li { background: #fff; }
+.hero-lp::before { z-index: 1; background: linear-gradient(180deg, rgba(4, 24, 33, .55) 0, rgba(4, 24, 33, 0) 18%), linear-gradient(100deg, rgba(4, 24, 33, .9) 0%, rgba(6, 58, 74, .75) 45%, rgba(6, 58, 74, .15) 80%); }
+.hero-lp::after { display: none; }
+@media (max-width: 700px) { .hero-lp::before { background: linear-gradient(180deg, rgba(4, 24, 33, .55), rgba(4, 24, 33, .95) 55%); } }
